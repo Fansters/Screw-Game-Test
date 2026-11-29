@@ -895,3 +895,11 @@ test("Autumn co-op keeps owned boxes, reconnects and finishes the new Medium wor
  assert.equal(returned.state().game.status,"won");assert.equal(returned.state().game.removed.length,180);assert.equal(returned.state().lifelines,3);assert.deepEqual(returned.state(),leader.state());
  leader.send({type:"propose",round:0,level:"autumn"});const proposal=returned.state().nextRound!;leader.send({type:"next-ready",round:0,proposal:proposal.revision,ready:true});returned.send({type:"next-ready",round:0,proposal:proposal.revision,ready:true});assert.equal(leader.state().round,1);assert.equal(leader.state().id,room);assert.equal(leader.state().paused,true);
 });
+test("Sakura co-op keeps owned boxes, reconnects and finishes the new Hard world",t=>{
+ const{leader,guest,room,makePeer,advance,close}=fixture(245,"sakura");t.after(close);
+ const puzzle=generateSoloPuzzle("sakura",245),token=guest.seat().token;guest.disconnect();
+ const returned=makePeer();returned.send({type:"join",room,token,levelVersion:ROOM_LEVEL_VERSION});
+ for(const screw of puzzle.solution){leader.collect({type:"select",round:0,screw});assert.ok(leader.state().game.removed.includes(screw));advance(2160);}
+ assert.equal(returned.state().game.status,"won");assert.equal(returned.state().game.removed.length,216);assert.equal(returned.state().lifelines,3);assert.deepEqual(returned.state(),leader.state());
+ leader.send({type:"propose",round:0,level:"sakura"});const proposal=returned.state().nextRound!;leader.send({type:"next-ready",round:0,proposal:proposal.revision,ready:true});returned.send({type:"next-ready",round:0,proposal:proposal.revision,ready:true});assert.equal(leader.state().round,1);assert.equal(leader.state().id,room);assert.equal(leader.state().paused,true);
+});

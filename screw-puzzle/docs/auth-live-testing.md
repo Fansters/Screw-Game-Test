@@ -180,3 +180,10 @@ No new environment variables or database migration. Room protocol remains 37; th
 - In solo and co-op, Medium contains Autumn Countryside as Level 5. Check the barn/roof/loft/doors, windmill, tractor, harvest details and side-facing screws. A Google account should save/resume the same 180-screw world on another device and publish a real completed solo time to its own board.
 - Switch difficulty tabs quickly: the control remains liquid, with no moving background washes. Verify phone swipe and reduced-motion behavior.
 - Check owned co-op boxes, partner ping, reconnect and next-round readiness in Autumn. Local automatic tests cover the full route; physical-device feel and a genuine Google finish remain acceptance checks.
+
+## Sakura Sanctuary — 0.1.49
+
+- Deploy matching Vercel and Render revisions for room protocol 39. No new environment variables; the additive cloud/board catalog migration is already applied.
+- Hard contains Sakura Sanctuary as Level 5 in solo and co-op. Inspect pagoda/torii, blossom trees, tea stall, bridge/pond, rickshaw and small props from both sides. Bridge rails reveal the deck, then koi/water. Check actual touch collection and phone readability.
+- Sign into Google, save/reopen this world on another device, and finish a real solo run to verify the exact 216-screw board. Existing private saves and other world times must remain unchanged.
+- Test a full co-op round, seat reconnect and same-room ready-up with the new world. Local automatic tests cover those flows; physical-device performance and genuine Google completion remain owner acceptance checks.

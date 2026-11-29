@@ -78,6 +78,7 @@ test("casual PostgreSQL endpoint enforces Google ownership, immutable retries, p
   await submit(11,payload(511,9000)); assert.equal((await read()).entries[0].nickname,"Player 11");
   const closed=(await role<{b:Board}>("anon","","select public.get_casual_leaderboard('unknown') b")).rows[0].b;
   assert.equal(closed.open,false); assert.equal(closed.entries.length,0);
+  const sakura="sakura:layout-1:casual-1";await submit(2,{...payload(660,100000),board_id:sakura,screw_count:216});const sakuraBoard=(await role<{b:Board}>("anon","","select public.get_casual_leaderboard($1) b",[sakura])).rows[0].b;assert.equal(sakuraBoard.entries[0].elapsed_ms,100000);await assert.rejects(submit(2,{...payload(661),board_id:sakura,screw_count:213}),/invalid_finish/);
   const autumn="autumn:layout-1:casual-1";await submit(2,{...payload(650,90000),board_id:autumn,screw_count:180});
   const autumnBoard=(await role<{b:Board}>("anon","","select public.get_casual_leaderboard($1) b",[autumn])).rows[0].b;assert.equal(autumnBoard.entries[0].elapsed_ms,90000);await assert.rejects(submit(2,{...payload(651),board_id:autumn,screw_count:177}),/invalid_finish/);
   const castle="castle:layout-1:casual-1";

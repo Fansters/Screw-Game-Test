@@ -69,3 +69,8 @@ import {createAutumnModel} from "../scene/autumnModel.ts";
 import {AUTUMN_BLOCKERS,AUTUMN_EXPOSED_IDS} from "../scene/autumnAudit.ts";
 const autumn=createAutumnModel();installLevel("autumn",autumn,{blockers:AUTUMN_BLOCKERS,exposed:AUTUMN_EXPOSED_IDS});
 export const AUTUMN_MODEL=autumn.model,AUTUMN_MOUNTS=autumn.mounts;
+
+import {createSakuraModel} from "../scene/sakuraModel.ts";
+import {SAKURA_BLOCKERS,SAKURA_EXPOSED_IDS} from "../scene/sakuraAudit.ts";
+const sakura=createSakuraModel();installLevel("sakura",sakura,{blockers:SAKURA_BLOCKERS,exposed:SAKURA_EXPOSED_IDS});
+export const SAKURA_MODEL=sakura.model,SAKURA_MOUNTS=sakura.mounts;

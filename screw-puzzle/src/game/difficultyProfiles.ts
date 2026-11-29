@@ -14,3 +14,9 @@ export const MEDIUM_PROFILE = Object.freeze({
  screwBudget: [165, 189] as const, openingExposure: [.20, .30] as const,
  typicalCoverDepth: [2, 4] as const, openingMatches: [1, 2] as const, plannedTrayPeak: 2,
 });
+
+/** Sakura Sanctuary first adopts this measured Hard authoring profile. */
+export const HARD_PROFILE = Object.freeze({
+ screwBudget: [198, 240] as const, openingExposure: [.10, .18] as const,
+ typicalCoverDepth: [4, 6] as const, openingMatches: [1, 2] as const, plannedTrayPeak: 3,
+});

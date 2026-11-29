@@ -2,6 +2,7 @@ import type { LevelId } from "./types.ts";
 
 // Menu metadata stays independent of 3D models: browsing never builds a level.
 export const LEVEL_PRESENTATION = {
+  sakura: { screws: 216, preview: "/images/levels/sakura.jpg", tag: "Petals & hidden paths", description: "A tiled pagoda, cherry blossoms and a koi garden full of layered secrets.", accent: "#eeb1cf" },
   autumn: { screws: 180, preview: "/images/levels/autumn.jpg", tag: "A golden harvest", description: "A red barn, working farm and autumn leaves full of colourful discoveries.", accent: "#edb660" },
   cottage: { screws: 240, preview: "/images/levels/cottage.webp", tag: "Cosy & layered", description: "Snowy rooftops, festive details and hidden rooms to uncover.", accent: "#b7d8b0" },
   campsite: { screws: 240, preview: "/images/home/campsite.webp", tag: "Lakeside escape", description: "Explore the tent, camper and little surprises along the shore.", accent: "#c2dca3" },

@@ -1,0 +1,40 @@
+{
+  "level": "sakura",
+  "difficulty": "hard",
+  "screws": 216,
+  "owners": 162,
+  "pieces": 4851,
+  "sceneryTriangles": 322054,
+  "palette": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "orange",
+    "purple",
+    "brown",
+    "pink",
+    "grey",
+    "cyan",
+    "black",
+    "lime"
+  ],
+  "initiallyClearExtraction": 76,
+  "orbitSampledVisible": 38,
+  "orbitSampledVisiblePercent": 17.59,
+  "coverDepthCounts": {
+    "0": 60,
+    "1": 35,
+    "2": 17,
+    "3": 13,
+    "4": 12,
+    "5": 11,
+    "6": 2,
+    "7": 4,
+    "8": 7,
+    "9": 1
+  },
+  "maxCoverDepth": 9,
+  "openingTargetMet": true,
+  "notes": "Depth counts describe physical extraction chains, including buried foundations. Visibility is sampled across orbit views, not one screenshot. Run tests/sakura.test.ts separately for full winning routes, actual viewing paths, spacing, attachment and physics."
+}
