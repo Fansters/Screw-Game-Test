@@ -1,5 +1,5 @@
 import { isScrewAccessible } from "./rules.ts";
-import type { GameState, Screw } from "./types.ts";
+import type { GameState, Screw, ScrewColor } from "./types.ts";
 
 export const FIND_COOLDOWN_MS = 60_000;
 // Count is result metadata, not a gameplay charge limit. Fits PostgreSQL integer.
@@ -10,10 +10,10 @@ export const freshAbilities = (): AbilityState => ({ findUses: 0, findReadyAt: 0
 export const canFindMatch = (abilities: AbilityState, now: number) => !abilities.hint && Number.isFinite(now) && now >= abilities.findReadyAt;
 
 // Only active-box colours help. A 2/3 box takes priority over a 1/3 or empty one.
-export function matchCandidates(game: GameState): Screw[] {
+export function matchCandidates(game: GameState, color?: ScrewColor): Screw[] {
   if (game.status !== "playing") return [];
   const fullness = new Map(game.boxes.flatMap((box) => box ? [[box.color, box.screws.length] as const] : []));
-  return game.screws.filter((screw) => !screw.removed && fullness.has(screw.color) && isScrewAccessible(game, screw))
+  return game.screws.filter((screw) => !screw.removed && (!color || screw.color === color) && fullness.has(screw.color) && isScrewAccessible(game, screw))
     .sort((a, b) => fullness.get(b.color)! - fullness.get(a.color)!);
 }
 

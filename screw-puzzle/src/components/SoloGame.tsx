@@ -13,7 +13,6 @@ import TransferOverlay from "./TransferOverlay";
 import GameOverlay from "./GameOverlay";
 import GameTimer, { ScrewCounter } from "./GameTimer";
 import GameBar from "./GameBar";
-import DesktopCursor from "./DesktopCursor";
 import ResetDialog from "./ResetDialog";
 import GameControls from "./GameControls";
 import type { useGameAudio } from "./useGameAudio";
@@ -193,6 +192,5 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
       onConfirm={confirmation === "reset" ? restart : () => { saveProgress(); returnToTitle(); }}
       onLevels={confirmation === "leave" ? () => { saveProgress(); returnToTitle(true); } : undefined} />}
     {cloud&&cloudBlocked&&<CloudSaveGuard session={cloud} status={cloudStatus} onLevels={()=>returnToTitle(true)} onHome={()=>returnToTitle(false)}/>}
-    <DesktopCursor />
   </div>;
 }

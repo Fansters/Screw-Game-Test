@@ -6,7 +6,7 @@ import { LOOSE_LIFETIME_MS, SMOKE_DURATION_MS } from '../scene/loosePhysics';
 import type { LooseParts } from '../scene/loosePhysics';
 
 /** One cached sun shadow, refreshed for world changes/falls, not camera orbit. */
-export default function SakuraLighting({revision,readPhysics}:{revision:string;readPhysics:()=>{parts:LooseParts;now:number}}){
+export default function SceneryLighting({revision,readPhysics,level="sakura"}:{revision:string;level?:"sakura"|"western";readPhysics:()=>{parts:LooseParts;now:number}}){
  const {gl,scene,size}=useThree(),dirty=useRef(true);
  const mobile=size.width<700||window.matchMedia('(pointer: coarse)').matches;
  useLayoutEffect(()=>{
@@ -32,7 +32,7 @@ export default function SakuraLighting({revision,readPhysics}:{revision:string;r
    shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8}
    shadow-camera-near={.5} shadow-camera-far={35}/>
   <directionalLight position={[7,5,-5]} color="#dbe9ff" intensity={.65}/>
-  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.91,0]} receiveShadow raycast={()=>{}} name="sakura-shadow-catcher">
+  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.91,0]} receiveShadow raycast={()=>{}} name={`${level}-shadow-catcher`}>
    <planeGeometry args={[24,24]}/><shadowMaterial transparent opacity={.15} depthWrite={false}/>
   </mesh>
  </>;

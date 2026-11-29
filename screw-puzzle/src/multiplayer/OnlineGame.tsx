@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import GameControls from "../components/GameControls";
-import DesktopCursor from "../components/DesktopCursor";
 import CoopResults from "../components/CoopResults";
 import RoomIdentityCard from "../components/RoomIdentityCard";
 import { useRoomIdentity } from "../components/useRoomIdentity";
@@ -11,6 +10,10 @@ import LevelLoading from "../components/LevelLoading";
 import ConnectionStatus from "../components/ConnectionStatus";
 import { useLevelAssets } from "../components/useLevelAssets";
 import type { HintControls } from "../components/GameScene";
+import MatchColorPicker from "../components/MatchColorPicker";
+import type {MatchColorChoice} from "../components/MatchColorPicker";
+import {canFindMatch} from "../game/abilities";
+import {SCREW_COLORS} from "../game/colors";
 import AbilityButtons from "../components/AbilityButtons";
 import GameTimer, { ScrewCounter } from "../components/GameTimer";
 import GameBar from "../components/GameBar";
@@ -22,7 +25,7 @@ import { useGameAudio } from "../components/useGameAudio";
 import { soloLevelTemplate } from "../game/soloLevels";
 import { canOpenBonusBox } from "../game/rules";
 import { CAMPAIGN_LEVELS, recordLevelClear } from "../game/campaign";
-import type { LevelId, PartId } from "../game/types";
+import type { LevelId, PartId, ScrewColor } from "../game/types";
 import type { CameraView } from "../scene/camera";
 import { useRoom } from "./useRoom";
 import { ROOM_PHYSICS_DELAY_MS } from "./protocol";
@@ -60,12 +63,13 @@ export default function OnlineGame({ onBack }: { onBack: (levels: boolean) => vo
   const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">("idle");
   const [finished, setFinished] = useState<{ scene: string; parts: PartId[] }>();
   const [abilityMessage, setAbilityMessage] = useState("");
+  const [hintPicker, setHintPicker] = useState<string | null>(null);
   const hintControlsRef = useRef<HintControls>({ find: () => null, show: () => false });
   useEffect(() => {
-    if (!abilityMessage) return;
+    if (!abilityMessage || hintPicker === scene) return;
     const timer = window.setTimeout(() => setAbilityMessage(""), 3200);
     return () => window.clearTimeout(timer);
-  }, [abilityMessage]);
+  }, [abilityMessage, hintPicker, scene]);
   const { play, muted, enable, toggle } = useGameAudio(started);
   const lastSound = useRef({ scene, count: 0, matched: 0 });
   const lastMatch = useRef<typeof frame>(null);
@@ -86,6 +90,7 @@ export default function OnlineGame({ onBack }: { onBack: (levels: boolean) => vo
   const localReady = snapshot?.players.some((seat) => seat.id === player && seat.ready) ?? false;
   const orbitable = started && localReady && cameraReady && game?.status === "playing" && !confirmation;
   const playable = orbitable && connected && !snapshot?.paused;
+  useEffect(() => { setHintPicker(null); }, [scene, leader, connected, snapshot?.paused, snapshot?.abilities.hint, snapshot?.abilities.findReadyAt]);
   const canPing = playable && snapshot?.players.length === 2;
   const pingMode = canPing && pingScene === scene;
   const removed = snapshot?.game.removed.length ?? 0;
@@ -142,6 +147,13 @@ export default function OnlineGame({ onBack }: { onBack: (levels: boolean) => vo
     if (snapshot) send(snapshot.game.status === "playing" ? { type: "level", round, level } : { type: "propose", round, level });
     else room.open(level);
   }
+  function chooseHintColor(color:ScrewColor) {
+    if(!playable||!leader||!snapshot||!game||!canFindMatch(snapshot.abilities,Date.now()+clockOffset))return;
+    if(!game.boxes.some(box=>box?.color===color)){setAbilityMessage("That box changed. Choose a current colour.");return;}
+    const screw=hintControlsRef.current.find(color);
+    if(screw){setHintPicker(null);setAbilityMessage("");send({type:"find",round,screw});}
+    else setAbilityMessage(`No reachable ${SCREW_COLORS[color].label.toLowerCase()} screw right now. Reveal another part. No cooldown used.`);
+  }
   function start() {
     enable();
     send({ type: "start", round });
@@ -181,6 +193,12 @@ export default function OnlineGame({ onBack }: { onBack: (levels: boolean) => vo
   const hintColor = game?.screws.find(screw => screw.id === snapshot?.abilities.hint)?.color;
   const hintSlot = hintColor ? game?.boxes.findIndex(box => box?.color === hintColor) : undefined;
   const hintOwner = snapshot && hintSlot !== undefined && hintSlot >= 0 ? boxOwner(snapshot.players, hintSlot) : undefined;
+  const pickerOpen=hintPicker===scene&&playable&&leader&&snapshot&&canFindMatch(snapshot.abilities,Date.now()+clockOffset);
+  const hintChoices:MatchColorChoice[]=game&&snapshot?game.boxes.flatMap((box,slot)=>{
+    if(!box)return[];const owner=boxOwner(snapshot.players,slot),own=owner?.id===player;
+    const seat=snapshot.players.find(p=>p.id===owner?.id);
+    return[{slot,color:box.color,count:box.screws.length,own,owner:owner?own?"Your box":`${seat?.identity?.name??`Player ${owner.number}`}'s box`:"Shared lifeline"}];
+  }).sort((a,b)=>Number(b.own)-Number(a.own)||a.slot-b.slot):[];
   const blockNotice = room.blocked?.round === round && room.blocked.sequence !== expiredBlock ? room.blocked.reason : null;
   return <div className={`game-layout online-layout${revealed ? " level-revealed" : ""}`} onContextMenu={(event) => event.preventDefault()}>
     {!game && <HomeScene />}
@@ -235,11 +253,9 @@ export default function OnlineGame({ onBack }: { onBack: (levels: boolean) => vo
                 <span>P{seat.number}</span><strong>{seat.collected}</strong>
               </li>)}
           </ul>}
-          abilities={<AbilityButtons abilities={snapshot.abilities} clockOffset={room.clockOffset} enabled={playable && leader} message={abilityMessage}
+          abilities={<AbilityButtons abilities={snapshot.abilities} clockOffset={room.clockOffset} enabled={playable && leader} chooseColor message={pickerOpen ? undefined : abilityMessage}
             onFind={() => {
-              const screw = hintControlsRef.current.find();
-              if (screw) send({ type: "find", round, screw });
-              else setAbilityMessage("No reachable match yet. Reveal another part. No cooldown started.");
+              setAbilityMessage("");setHintPicker(scene);
             }} />}
           canBoost={playable && leader && !completedLifeline && !room.bonusAnimating && snapshot.lifelines > 0 && canOpenBonusBox(game)}
           onBoost={() => send({ type: "boost", round })}
@@ -257,11 +273,11 @@ export default function OnlineGame({ onBack }: { onBack: (levels: boolean) => vo
     </>}
     {pingScrew && !room.error && !blockNotice && <span className="room-ping" role="status">{room.ping?.own ? "You" : "Your partner"} pinged a {pingScrew.color} screw</span>}
     {started && (room.error || blockNotice) && <span className="room-ping" role="status">{room.error || blockNotice}</span>}
+    {pickerOpen && <MatchColorPicker choices={hintChoices} message={abilityMessage} onChoose={chooseHintColor} onCancel={()=>{setHintPicker(null);setAbilityMessage("");}} />}
     {confirmation && (confirmation === "leave" || leader) && <ResetDialog action={confirmation} shared
       onCancel={() => setConfirmation(null)} onConfirm={() => confirmation === "leave" ? leave() : reset()}
       onLevels={confirmation === "leave" ? () => leave(true) : undefined} />}
     <GameControls muted={muted} toggle={toggle} leaderboardLevel={level} onReset={started && leader ? () => setConfirmation("reset") : undefined}
       resetDisabled={!connected} onLeave={snapshot ? () => setConfirmation("leave") : undefined} />
-    <DesktopCursor />
   </div>;
 }

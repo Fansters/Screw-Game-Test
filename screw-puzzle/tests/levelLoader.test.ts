@@ -93,3 +93,9 @@ test("sakura loads on selection, releases source/merged geometry and rebuilds th
  const buffers=new Set([...model.pieces.flatMap(p=>p.geometry?[p.geometry]:[]),...modelBatches("sakura").map(b=>b.geometry)]),disposed=new Set();for(const g of buffers)g.addEventListener("dispose",()=>disposed.add(g));
  lease.release();await delay(750);assert.equal(LEVEL_MODELS.sakura,undefined);assert.equal(disposed.size,buffers.size);const next=await acquireLevel("sakura");assert.notEqual(LEVEL_MODELS.sakura,model);assert.deepEqual(levelData("sakura").template,template);next.release();await delay(750);
 });
+
+test("western loads on selection, releases source/merged geometry and rebuilds the same puzzle",async()=>{
+ const lease=await acquireLevel("western"),model=LEVEL_MODELS.western,template=levelData("western").template;assert.equal(template.length,216);
+ const buffers=new Set([...model.pieces.flatMap(p=>p.geometry?[p.geometry]:[]),...modelBatches("western").map(b=>b.geometry)]),disposed=new Set();for(const g of buffers)g.addEventListener("dispose",()=>disposed.add(g));
+ lease.release();await delay(750);assert.equal(LEVEL_MODELS.western,undefined);assert.equal(disposed.size,buffers.size);const next=await acquireLevel("western");assert.notEqual(LEVEL_MODELS.western,model);assert.deepEqual(levelData("western").template,template);next.release();await delay(750);
+});

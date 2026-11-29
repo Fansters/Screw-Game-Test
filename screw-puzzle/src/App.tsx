@@ -6,7 +6,6 @@ import LevelLoading from "./components/LevelLoading";
 import GameOverlay from "./components/GameOverlay";
 import GameControls from "./components/GameControls";
 import LevelSelect from "./components/LevelSelect";
-import DesktopCursor from "./components/DesktopCursor";
 import { useGameAudio } from "./components/useGameAudio";
 import OnlineGame from "./multiplayer/OnlineGame";
 import { acquireLevel } from "./game/levelLoader";
@@ -102,7 +101,6 @@ export default function App() {
     {!pending && !levelsOpen && <small className="home-version">v{GAME_VERSION}</small>}
     <GameControls home muted={muted} toggle={toggle} leaderboardLevel="cottage" showHomeActions={!pending && !levelsOpen}
       onMultiplayer={() => { route(null); setPending(null); setOnline(true); }} />
-    <DesktopCursor />
   </div>}
     {pending && <LevelLoading key={pending.level} title={CAMPAIGN_LEVELS.find(item => item.id === pending.level)!.title}
       stage={pending.stage} error={pending.error} ready={pending.stage === "Ready"} onFinished={finishLoading}

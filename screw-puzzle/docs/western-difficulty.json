@@ -1,0 +1,38 @@
+{
+  "level": "western",
+  "difficulty": "hard",
+  "screws": 216,
+  "owners": 158,
+  "pieces": 3380,
+  "sceneryTriangles": 330142,
+  "palette": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "orange",
+    "purple",
+    "brown",
+    "pink",
+    "grey",
+    "cyan",
+    "black",
+    "lime"
+  ],
+  "initiallyClearExtraction": 86,
+  "orbitSampledVisible": 38,
+  "orbitSampledVisiblePercent": 17.59,
+  "coverDepthCounts": {
+    "0": 58,
+    "1": 25,
+    "2": 16,
+    "3": 19,
+    "4": 22,
+    "5": 12,
+    "6": 4,
+    "7": 2
+  },
+  "maxCoverDepth": 7,
+  "openingTargetMet": true,
+  "notes": "Depth counts describe physical extraction chains, including buried foundations. Visibility is sampled across orbit views, not one screenshot. Run tests/western.test.ts separately for full winning routes, actual viewing paths, spacing, attachment and physics."
+}

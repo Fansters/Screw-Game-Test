@@ -74,3 +74,8 @@ import {createSakuraModel} from "../scene/sakuraModel.ts";
 import {SAKURA_BLOCKERS,SAKURA_EXPOSED_IDS} from "../scene/sakuraAudit.ts";
 const sakura=createSakuraModel();installLevel("sakura",sakura,{blockers:SAKURA_BLOCKERS,exposed:SAKURA_EXPOSED_IDS});
 export const SAKURA_MODEL=sakura.model,SAKURA_MOUNTS=sakura.mounts;
+
+import {createWesternModel} from "../scene/westernModel.ts";
+import {WESTERN_BLOCKERS,WESTERN_EXPOSED_IDS} from "../scene/westernAudit.ts";
+const western=createWesternModel();installLevel("western",western,{blockers:WESTERN_BLOCKERS,exposed:WESTERN_EXPOSED_IDS});
+export const WESTERN_MODEL=western.model,WESTERN_MOUNTS=western.mounts;

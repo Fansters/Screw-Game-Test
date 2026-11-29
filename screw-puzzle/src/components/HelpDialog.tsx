@@ -50,7 +50,7 @@ export default function HelpDialog({ dialogRef }: { dialogRef: RefObject<HTMLDia
           Tap a part to see through it, then tap again to restore it. Covered screws still need a clear path.
         </HelpTip>
         <HelpTip icon="match" title="Find a match · unlimited">
-          The magnifier points to a reachable match. “Show me” moves your camera; you do the unscrewing! Wait one minute between uses. In co-op, the leader activates it for the team.
+          The magnifier points to a reachable match. “Show me” moves your camera; you do the unscrewing! Wait one minute between uses. In co-op, the leader chooses a box colour to help; both players see the hint.
         </HelpTip>
       </div>
       <footer className="help-version">Version {GAME_VERSION}</footer>

@@ -4,7 +4,7 @@ import { SCREW_RENDER_SCALE, SCREW_SCALE } from "../game/screwScale.ts";
 import { SCREW_HEAD_FACE_Z } from "./screwDimensions.ts";
 import { matchCandidates } from "../game/abilities.ts";
 import { isScrewAccessible } from "../game/rules.ts";
-import type { GameState, Screw } from "../game/types.ts";
+import type { GameState, Screw, ScrewColor } from "../game/types.ts";
 import { findLooseBlocker } from "./loosePhysics.ts";
 import type { LooseParts } from "./loosePhysics.ts";
 import { pickSceneTarget } from "./picking.ts";
@@ -44,8 +44,8 @@ export function findHintView(scene: Object3D, camera: Camera, game: GameState, s
   }
   return null;
 }
-export function findMatchHint(scene: Object3D, camera: Camera, game: GameState, parts: LooseParts, now: number) {
-  const candidates = matchCandidates(game).filter((screw) => !findLooseBlocker(parts, screw, SCREW_SCALE, now));
+export function findMatchHint(scene: Object3D, camera: Camera, game: GameState, parts: LooseParts, now: number, color?: ScrewColor) {
+  const candidates = matchCandidates(game, color).filter((screw) => !findLooseBlocker(parts, screw, SCREW_SCALE, now));
   // Within the same priority prefer one already in sight. Still check that a
   // clear close-up angle exists before spending a charge.
   const fullness = (screw: Screw) => game.boxes.find((box) => box?.color === screw.color)!.screws.length;

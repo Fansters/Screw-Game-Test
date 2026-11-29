@@ -1,8 +1,8 @@
 import type { AbilityState } from "../game/abilities";
 import { useEffect, useState } from "react";
 
-export default function AbilityButtons({ abilities, enabled, onFind, message, clockOffset = 0 }: {
-  abilities: AbilityState; enabled: boolean; onFind: () => void; message?: string; clockOffset?: number;
+export default function AbilityButtons({ abilities, enabled, onFind, message, clockOffset = 0, chooseColor = false }: {
+  abilities: AbilityState; enabled: boolean; onFind: () => void; message?: string; clockOffset?: number; chooseColor?: boolean;
 }) {
   const [, tick] = useState(0);
   const { findReadyAt, hint } = abilities;
@@ -20,7 +20,7 @@ export default function AbilityButtons({ abilities, enabled, onFind, message, cl
   const label = `Find a match${active ? ", active" : ""}${cooling ? `, ready in ${countdown}` : active ? "" : ", ready"}`;
   return <>
     <button className={`ability-button icon-button${cooling ? " ability-cooling" : ""}`} disabled={!enabled || cooling || active} onClick={onFind}
-      aria-label={label} title={label} aria-pressed={active}>
+      aria-label={label} title={label} aria-pressed={active} aria-haspopup={chooseColor ? 'dialog' : undefined}>
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8" /><path d="m20 20 8 8M14 9v10M9 14h10" /></svg>
       <span className={cooling ? "ability-cooldown" : ""} aria-hidden="true">{cooling ? countdown : "∞"}</span>
     </button>

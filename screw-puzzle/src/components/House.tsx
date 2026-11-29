@@ -8,6 +8,7 @@ import type { PartId } from "../game/types";
 import { LEVEL_MODELS, partPivot } from "../scene/levelModels";
 import { modelBatches } from "../scene/modelBatches";
 import { sakuraSurface } from "../scene/sakuraArt";
+import {westernSurface} from "../scene/westernArt";
 import { levelMaterialColor } from "../scene/levelColors";
 import { SPACE_GLASS_COLOR } from "../scene/spacePalette";
 import { FALL_DURATION_MS } from "../game/fallTiming";
@@ -78,8 +79,8 @@ export default function House({ level, removedParts, fallingParts, fadedPart, ou
   return <group>
     {parts.map((part) => <FallingPart key={part} id={part} hidden={removedParts.includes(part)} active={fallingParts.includes(part)}
       faded={part === fadedPart} outlined={part === outlinedPart} readPhysics={readPhysics} looseNow={looseNow} onFallFinished={onFallFinished}>
-      {batchesByPart.get(part)!.map((batch) => <mesh key={`${batch.color}:${batch.smooth}`} geometry={batch.geometry} castShadow={level === "sakura" && batch.shadowCaster} receiveShadow={level === "sakura"}>
-        {level === "sakura" ? <meshStandardMaterial {...sakuraSurface(part,batch.color)} /> : <>
+      {batchesByPart.get(part)!.map((batch) => <mesh key={`${batch.color}:${batch.smooth}`} geometry={batch.geometry} castShadow={(level === "sakura" || level === "western") && batch.shadowCaster} receiveShadow={level === "sakura" || level === "western"}>
+        {level === "western" ? <meshStandardMaterial {...westernSurface(part,batch.color)} /> : level === "sakura" ? <meshStandardMaterial {...sakuraSurface(part,batch.color)} /> : <>
         <meshStandardMaterial color={levelMaterialColor(batch.color)} roughness={part.startsWith("space-") && batch.color === SPACE_GLASS_COLOR ? .15 : part.startsWith("ship-water-") || /^zoo-(pool-water|stream|cascade)/.test(part) ? 0.24 : 0.8}
           side={/^space-(radar-bowl|comms-dish-)/.test(part) ? DoubleSide : FrontSide}
           transparent={part.startsWith("space-") && batch.color === SPACE_GLASS_COLOR}

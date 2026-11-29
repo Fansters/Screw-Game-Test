@@ -7,13 +7,13 @@ const SOLO_TIMES_KEY = "screw-it:solo-times:cottage:v2"; // Read-only completion
 test("difficulty groups number locally while save and board identities stay stable", () => {
   assert.deepEqual(levelsForDifficulty("easy").map(level=>level.id),["arctic","jungle"]);
   assert.deepEqual(levelsForDifficulty("medium").map(level=>level.id),["cottage","construction","zoo","castle","autumn"]);
-  assert.deepEqual(levelsForDifficulty("hard").map(level=>level.id),["campsite","desert","carnival","oasis","sakura"]);
+  assert.deepEqual(levelsForDifficulty("hard").map(level=>level.id),["campsite","desert","carnival","oasis","sakura","western"]);
   for(const [id,difficulty,number] of [["arctic","easy",1],["jungle","easy",2],["campsite","hard",1],["oasis","hard",4],["castle","medium",4],["desert","hard",2],["carnival","hard",3]] as const) {
     assert.equal(levelIdentity(id)?.difficulty,difficulty);assert.equal(levelIdentity(id)?.number,number);
   }
 });
 
-test("all twelve levels are playable immediately while completed runs retain their progress", (t) => {
+test("all thirteen levels are playable immediately while completed runs retain their progress", (t) => {
   const saved = new Map<string, string>();
   Object.defineProperty(globalThis, "window", { configurable: true, value: {
     localStorage: {
@@ -22,13 +22,13 @@ test("all twelve levels are playable immediately while completed runs retain the
     },
   } });
   t.after(() => Reflect.deleteProperty(globalThis, "window"));
-  assert.deepEqual(CAMPAIGN_LEVELS.map(({ id }) => id), ["cottage", "campsite", "desert", "construction", "carnival", "zoo", "castle", "arctic", "jungle", "oasis", "autumn", "sakura"]);
+  assert.deepEqual(CAMPAIGN_LEVELS.map(({ id }) => id), ["cottage", "campsite", "desert", "construction", "carnival", "zoo", "castle", "arctic", "jungle", "oasis", "autumn", "sakura", "western"]);
   assert.equal(levelStatus(0), "playable");
   assert.equal(levelStatus(5), "playable");
   assert.equal(levelStatus(6), "playable");
   assert.equal(levelStatus(7), "playable");
   assert.equal(levelStatus(8), "playable");
-  assert.equal(levelStatus(12), "coming-soon");
+  assert.equal(levelStatus(13), "coming-soon");
   assert.equal(levelStatus(9), "playable");
   assert.equal(levelStatus(4), "playable");
   assert.equal(levelStatus(3), "playable");

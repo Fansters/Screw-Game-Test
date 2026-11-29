@@ -16,6 +16,7 @@ export const CAMPAIGN_LEVELS = [
   { id: "oasis", title: "Egyptian Oasis", difficulty: "hard", available: true },
   { id: "autumn", title: "Autumn Countryside", difficulty: "medium", available: true },
   { id: "sakura", title: "Sakura Sanctuary", difficulty: "hard", available: true },
+  { id: "western", title: "Wild West Junction", difficulty: "hard", available: true },
 ] as const;
 
 const grouped = {

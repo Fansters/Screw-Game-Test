@@ -8,6 +8,7 @@ const finish = () => ({runId:newRunId(),boardId:casualBoardId("cottage"),level:"
 test("casual results validate current layouts, integer time and ability metadata", () => {
   assert.equal(casualBoardId("autumn"),"autumn:layout-1:casual-1");assert.ok(isCasualFinish({...finish(),boardId:casualBoardId("autumn"),level:"autumn",screwCount:180}));assert.equal(isCasualFinish({...finish(),boardId:casualBoardId("autumn"),level:"autumn",screwCount:177}),false);
   assert.equal(casualBoardId("sakura"),"sakura:layout-1:casual-1");assert.ok(isCasualFinish({...finish(),boardId:casualBoardId("sakura"),level:"sakura",screwCount:216}));assert.equal(isCasualFinish({...finish(),boardId:casualBoardId("sakura"),level:"sakura",screwCount:213}),false);
+  assert.equal(casualBoardId("western"),"western:layout-1:casual-1");assert.ok(isCasualFinish({...finish(),boardId:casualBoardId("western"),level:"western",screwCount:216}));assert.equal(isCasualFinish({...finish(),boardId:casualBoardId("western"),level:"western",screwCount:213}),false);
   const f = finish(); assert.ok(isRunId(f.runId)); assert.notEqual(newRunId(),f.runId);
   assert.equal(isCasualFinish({...f,findMatchUses:65536}),true);
   for(const findMatchUses of [-1,1.5,2147483648,Infinity]) assert.equal(isCasualFinish({...f,findMatchUses}),false);

@@ -135,3 +135,19 @@ test("hints find actual clickable head angles at opening, middle and late stages
   }
   material.dispose();
 });
+
+test("selected colour filtering never substitutes a fuller partner box or an inactive colour",()=>{
+ let game=removeScrew(removeScrew(fixture(),'red-0'),'red-1');
+ assert.equal(matchCandidates(game)[0].color,'red');assert.ok(matchCandidates(game,'blue').every(s=>s.color==='blue'));assert.ok(matchCandidates(game,'blue').length);assert.deepEqual(matchCandidates(game,'yellow'),[]);
+ game.boxes.push({id:'bonus',color:'green',screws:[]});assert.ok(matchCandidates(game,'green').length);
+ for(const screw of game.screws.filter(s=>s.color==='blue'))screw.obstructedBy=['door'];assert.deepEqual(matchCandidates(game,'blue'),[]);assert.ok(matchCandidates(game,'red').length);
+});
+
+test("colour-specific camera hints return only the requested match and fail without a fallback",()=>{
+ const game=removeScrew(removeScrew(fixture(),'red-0'),'red-1');const scene=new Scene(),material=new MeshBasicMaterial(),geometry=new BoxGeometry(.16,.16,.08),ids=['red-2','blue-0'];
+ const mesh=new InstancedMesh(geometry,material,2);mesh.userData.screwIds=ids;ids.forEach((id,i)=>{const s=game.screws.find(s=>s.id===id)!;s.position=[i? .5:-.5,0,0];mesh.setMatrixAt(i,new Matrix4().makeTranslation(s.position[0],0,.04));});scene.add(mesh);scene.updateMatrixWorld(true);
+ const camera=new PerspectiveCamera(42,1,.1,65);camera.position.set(0,0,7);camera.lookAt(0,0,0);camera.updateMatrixWorld();
+ assert.equal(findMatchHint(scene,camera,game,{},0,'blue')?.screw,'blue-0');assert.equal(findMatchHint(scene,camera,game,{},0,'yellow'),null);
+ for(const screw of game.screws.filter(s=>s.color==='blue'))screw.obstructedBy=['door'];assert.equal(findMatchHint(scene,camera,game,{},0,'blue'),null);assert.equal(findMatchHint(scene,camera,game,{},0)?.screw,'red-2');
+ geometry.dispose();material.dispose();
+});

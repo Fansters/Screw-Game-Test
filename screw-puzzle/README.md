@@ -1,10 +1,14 @@
 # Screw it!
 
-A mobile-first 3D screw puzzle built with React, Three.js, React Three Fiber and Vite. Twelve worlds are available in solo and co-op. Easy: Arctic Expedition (1, 150 screws), Jungle Temple (2, 144). Medium: Christmas Cottage (1, 240), Construction Crew (2, 204), Zoo Adventure Park (3, 231), Royal Castle Courtyard (4, 225), Autumn Countryside (5, 180). Hard: Lakeside Camp (1, 240), Route 66 Gas Stop (2, 216), Carnival Fairground (3, 240), Egyptian Oasis (4, 198), Sakura Sanctuary (5, 216). Jungle uses six existing screw colours; the other worlds retain twelve. Moonbase Odyssey and Titanic remain retired.
+A mobile-first 3D screw puzzle built with React, Three.js, React Three Fiber and Vite. Thirteen worlds are available in solo and co-op. Easy: Arctic Expedition (1, 150 screws), Jungle Temple (2, 144). Medium: Christmas Cottage (1, 240), Construction Crew (2, 204), Zoo Adventure Park (3, 231), Royal Castle Courtyard (4, 225), Autumn Countryside (5, 180). Hard: Lakeside Camp (1, 240), Route 66 Gas Stop (2, 216), Carnival Fairground (3, 240), Egyptian Oasis (4, 198), Sakura Sanctuary (5, 216), Wild West Junction (6, 216). Jungle uses six existing screw colours; the other worlds retain twelve. Moonbase Odyssey and Titanic remain retired.
 
 ## Run and validate
 
-Current release **0.1.50** upgrades Sakura Sanctuary's render models, textured materials, contact shading and lighting. It adds a local studio environment and filtered, cached sun shadows, with smaller shadow maps on phones/tablets. Rendered scenery is **346,110 triangles**; all 216 screws, gameplay geometry, cloud saves and boards remain unchanged. [Visual pilot details](docs/sakura-visual-pilot.md). Frontend-only: room protocol stays **39**, with no migration or new environment variables. Production build/lint remain skipped.
+Current release **0.1.52** adds [Wild West Junction](docs/level-western.md), Hard Level 6: a furnished frontier town, water tower, mine, covered wagon, horse corral and curved railway. It has **216 screws**, **158 removable assemblies** and **330,142 scenery triangles**, textured materials and cached soft shadows. The online board/cloud catalog is registered. Deploy matching Vercel and Render revisions for room protocol **40**; no new environment variables. Production build/lint remain skipped. Low/High quality settings were discussed and are not implemented.
+
+Release **0.1.51** lets the co-op leader choose a current box colour before Find a Match searches: their own box, their partner's or the shared lifeline. Failed searches and cancellation do not start the one-minute cooldown. It also removes the screwdriver cursor and native blue touch highlights while keeping keyboard focus visible. Sakura's [visual pilot](docs/sakura-visual-pilot.md) stays unchanged.
+
+Focused verification for 0.1.51: six ability/room tests and no-emit TypeScript pass. A local Chrome phone-emulation run checks tab touch styling, keyboard focus, picker fit, Escape/outside cancellation, shared lifeline choices and a selected-colour hint broadcast through the actual room server to a second WebSocket peer. No page errors. The native cursor component/styles are removed. Physical-device tap appearance remains an owner acceptance check; unchanged world audits were not repeated.
 
 Verified for 0.1.35: no-emit TypeScript checking and all 156 automated tests pass, with one full-suite run. This includes 30 fresh Arctic colour solutions, eight complete physical viewing paths, attachment/spacing, all 150 Rapier assemblies, checkpoint restore, graphics disposal, a full two-seat solve/reconnect/reset and real WebSocket removal/ping/Find a Match. Local Chrome desktop and emulated-phone checks pass for picking, save/resume, disposal, scoped public-board reads and room creation/join/start. The scene preview is a real 1600×1200 game capture. Arctic scenery measures 313,704 triangles; a complete frame with screws/title measures about 508k. The live board is enabled and empty; no fabricated public scores were submitted. Physical-device frame rate and a real Google finish remain owner acceptance checks.
 
@@ -44,7 +48,7 @@ Solo rounds autosave in the current browser. Use **Exit** and choose **Home** or
 
 The lightning button at bottom center slides in a third matching box while the five waiting slots keep their positions. There are three lifelines per round and one can be active at a time. The bonus favors a color already waiting and transfers matching screws into the box. It stays open until the third match.
 
-The magnifier is **Find a Match** (three uses per level). It prefers a reachable screw for the fullest active matching box, including a bonus box. It checks live extraction and an actual head ray from a clear viewing angle before spending a use. A gold/white pulse and pointer mark the target; an edge arrow points toward an offscreen screw. **Show me** smoothly moves only your camera over 0.7 seconds; dragging cancels it. The screw stays in place until you click it. No reachable match means no use spent. This is help finding a legal match, not a guarantee that every continuation will win.
+The magnifier is **Find a Match**, with unlimited uses and a one-minute cooldown after each successful hint. Solo prefers a reachable screw for the fullest active matching box. In co-op, the leader first chooses their own box colour, their partner's or the active shared lifeline colour; the search never substitutes another colour. It checks live extraction and an actual head ray from a clear viewing angle before starting the cooldown. A gold/white pulse and pointer mark the target; an edge arrow points toward an offscreen screw. **Show me** smoothly moves only your camera over 0.7 seconds; dragging cancels it. The screw stays in place until you click it. Cancellation or no reachable match starts no cooldown. This is help finding a legal match, not a guarantee that every continuation will win.
 
 Both abilities are leader-controlled and shared in co-op; each player can independently use Show me. Charges and active hints survive solo resume and co-op reconnect. Old saved runs keep their progress when retired ability markers are dropped.
 
@@ -60,7 +64,7 @@ Each part starts falling as soon as its last screw is accepted. Falls can overla
 
 **Reset** offers **Reset** or **Keep playing**. Confirming immediately restarts the same level with fresh colors, empty boxes, three lifelines and a stopped timer. Co-op waits for both scenes to reload before accepting moves. **Exit** separately confirms **Home**, **Level select**, or **Keep playing**. Exiting co-op leaves the room; the partner continues and inherits leadership if needed. **Again** after a solo win or loss restarts that level. The screw count sits above the stopwatch. Music, effects, reset and multiplayer exit are grouped at the top right.
 
-Desktop fine-pointer layouts use a purple/gold screwdriver cursor. Its grip and blade twist 360 degrees around the shaft on primary press, while the pointing direction and tip stay fixed. Phone/coarse/touch input hides it.
+Desktop uses the native cursor. Button/tab touch highlights and text selection are suppressed, with keyboard focus outlines retained.
 
 ## Natural difficulty and screw placement
 
@@ -197,7 +201,7 @@ This updates the textured `treasure_chest_parts.glb` and `treasure_chest_collisi
 - `src/scene/modelBatches.ts`, `obstructions.ts`, `picking.ts`, `exposure.ts`: efficient rendering, individual clearance, occlusion-safe input and orbit audits.
 - `src/animation/run.ts`: live logical reservations and ordered animation snapshots.
 - `src/components/CameraRig.tsx` and `src/scene/camera.ts`: title/house flights, orbit sensitivity, point-centered zoom and overview recentering.
-- `src/components/ScrewField.tsx`, `GameUI.tsx`, `GameTimer.tsx`, `DesktopCursor.tsx`: resident screws, minimal collection HUD, isolated timer and pointer.
+- `src/components/ScrewField.tsx`, `GameUI.tsx`, `GameTimer.tsx`, `MatchColorPicker.tsx`: resident screws, minimal collection HUD, isolated timer and co-op hint choice.
 
 ## Verification
 

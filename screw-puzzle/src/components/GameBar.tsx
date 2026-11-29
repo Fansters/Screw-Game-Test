@@ -36,7 +36,7 @@ export default function GameBar({ level, progress, timer, lifelines, canBoost, o
     <section id={panelId} className="ability-guide" aria-label="Ability details" inert={!expanded}>
       <div className="ability-tips">{tips.map((tip) => <article className={`ability-tip ${tip.tone}`} key={tip.name}>
         <span className="ability-tip-icon"><svg viewBox="0 0 32 32" aria-hidden="true">{tip.icon}</svg></span>
-        <div><h3>{tip.name}</h3><p>{tip.text}</p></div>
+        <div><h3>{tip.name}</h3><p>{tip.text}{shared && tip.name === "Find a match" && " Choose your box colour, your partner’s, or the shared lifeline."}</p></div>
       </article>)}</div>
       <p className="ability-guide-note">Extra box: 3 uses. Find a match: unlimited · 1-minute cooldown.{shared && " Leader activates for the team."}</p>
     </section>
