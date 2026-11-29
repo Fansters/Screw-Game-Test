@@ -12,7 +12,7 @@ import {findExposedScrews} from '../src/scene/exposure.ts';
 import {geometryFor} from '../src/scene/geometry.ts';
 import {createPartPhysics,initPartPhysics} from '../src/scene/partPhysics.ts';
 
-test('Route 66 uses 216 comfortably spaced fixings and every removable owner, with verified varied-color solutions',()=>{
+test('Route 67 uses 216 comfortably spaced fixings and every removable owner, with verified varied-color solutions',()=>{
  const t=soloLevelTemplate('desert');assert.equal(t.length,216);assert.deepEqual(new Set(t.map(s=>s.attachedTo)),new Set(DESERT_MODEL.parts));
  const exposed=new Set(findExposedScrews(createInitialState(t),'desert'));assert.deepEqual(exposed, new Set(DESERT_EXPOSED_IDS));
  assert.deepEqual(t.map(s=>findScrewObstructions(s, SCREW_SCALE)), DESERT_BLOCKERS);
@@ -46,7 +46,7 @@ test('every desert assembly has Rapier collisions and the shared one-second poof
 
 // Cover-to-owner layers are sequential: the hidden fixing appears only after
 // its cover (and that cover's screws) have gone. Other neighbors need real room.
-test("Route 66 heads have physical clearance and comfortable spacing on shared surfaces", () => {
+test("Route 67 heads have physical clearance and comfortable spacing on shared surfaces", () => {
  const screws = soloLevelTemplate("desert");
  const headDiameter = .5 * SCREW_SCALE;
  for (let i = 0; i < screws.length; i++) for (let j = i + 1; j < screws.length; j++) {

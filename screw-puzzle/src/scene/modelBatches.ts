@@ -1,5 +1,8 @@
 import { sakuraArtGeometry, sakuraContactPainter } from "./sakuraArt.ts";
 import {westernArtGeometry} from "./westernArt.ts";
+import {campArtGeometry} from "./campArt.ts";
+import {desertArtGeometry,desertRenderPiece} from "./desertArt.ts";
+import {hasEnhancedScenery} from "./daylight.ts";
 import { Object3D, Vector3 } from "three";
 import type { BufferGeometry } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -14,11 +17,13 @@ function buildBatches(level: LevelId) {
   const groups = new Map<string, { part: PartId; color: string; smooth: boolean; shadowCaster: boolean; pieces: BufferGeometry[] }>();
   const transform = new Object3D();
   const dimensionsVector = new Vector3();
-  const detailed = level === "sakura" || level === "western";
+  const detailed = hasEnhancedScenery(level);
+  const routeCenterX=level==='desert'?LEVEL_MODELS.desert.pivots['desert-route-sign']![0]:0;
   const contactPaint = detailed ? sakuraContactPainter(LEVEL_MODELS[level].pieces) : undefined;
   for (const piece of LEVEL_MODELS[level].pieces) {
+    if(level==='desert'&&!desertRenderPiece(piece,routeCenterX))continue;
     const original = geometryFor(piece);
-    const art = level === "sakura" ? sakuraArtGeometry(piece, original) : level === "western" ? westernArtGeometry(piece, original) : undefined;
+    const art = level === "sakura" ? sakuraArtGeometry(piece, original) : level === "western" ? westernArtGeometry(piece, original) : level === "campsite" ? campArtGeometry(piece, original) : level === "desert" ? desertArtGeometry(piece,original,routeCenterX) : undefined;
     const source = art ?? original;
     const geometry = source.index ? source.toNonIndexed() : source.clone();
     art?.dispose();
@@ -27,7 +32,9 @@ function buildBatches(level: LevelId) {
     transform.position.set(...piece.position); transform.scale.set(...piece.size);
     transform.rotation.set(...(piece.rotation ?? [0, 0, 0])); transform.updateMatrix();
     geometry.applyMatrix4(transform.matrix);
-    contactPaint?.(piece,geometry);
+    // Branding glyphs use a different rendered numeral over the unchanged
+    // mechanical badge. Avoid baking contact from the old numeral onto it.
+    if(level!=='desert'||piece.part!=='desert-route-sign')contactPaint?.(piece,geometry);
     const smooth = geometry.hasAttribute("color");
     const key = `${piece.part}:${piece.color}:${smooth}`;
     if (!groups.has(key)) groups.set(key, { part: piece.part, color: piece.color, smooth, shadowCaster: false, pieces: [] });

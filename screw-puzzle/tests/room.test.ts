@@ -616,7 +616,7 @@ test("the archived ship cannot be created or selected in a room", (t) => {
   assert.equal(leader.state().level, "cottage");
 });
 
-test("both seats select, refresh, solve and restart Route 66 with one shared level", (t) => {
+test("both seats select, refresh, solve and restart Route 67 with one shared level", (t) => {
   const { leader, guest, room, makePeer, close, advance } = fixture(245, "desert");
   t.after(close);
   const initial = leader.state();

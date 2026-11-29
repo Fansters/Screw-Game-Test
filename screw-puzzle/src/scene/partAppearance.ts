@@ -16,7 +16,9 @@ export function showPartAppearance(part: Object3D, faded: boolean, outlined: boo
     if (!(object instanceof Mesh)) return;
     if (faded) {
       const castShadow=object.castShadow;object.castShadow=false;
-      restore.push(()=>{object.castShadow=castShadow;});
+      // A quality change may update this mesh while its peek is active.
+      // Restore its current configured policy, rather than a stale shadow flag.
+      restore.push(()=>{object.castShadow=typeof object.userData.sceneryCastShadow==='boolean'?object.userData.sceneryCastShadow:castShadow;});
       const original = object.material;
       const copies = (Array.isArray(original) ? original : [original]).map(transparentCopy);
       object.material = Array.isArray(original) ? copies : copies[0];

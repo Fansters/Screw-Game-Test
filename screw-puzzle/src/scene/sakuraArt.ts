@@ -4,6 +4,7 @@ import type { BufferGeometry, MeshStandardMaterialParameters } from 'three';
 import type { Piece } from './houseModel.ts';
 import { onLevelRelease } from './levelModels.ts';
 import { levelMaterialColor } from './levelColors.ts';
+import { geometryFor } from './geometry.ts';
 
 export type SakuraFinish = 'wood'|'bamboo'|'stone'|'fabric'|'petal'|'tile'|'lacquer'|'metal'|'water'|'porcelain'|'paper'|'leaf';
 export function sakuraFinish(part:string,color:string):SakuraFinish {
@@ -93,7 +94,7 @@ export function sakuraArtGeometry(piece:Piece,source:BufferGeometry) {
 export function sakuraContactPainter(pieces:readonly Piece[]){
  const matrix=new Matrix4(),rotation=new Quaternion(),byPart=new Map<string,{piece:Piece;bounds:Box3}[]>();
  for(const piece of pieces){
-  const g=piece.geometry!;if(!g.boundingBox)g.computeBoundingBox();
+  const g=geometryFor(piece);if(!g.boundingBox)g.computeBoundingBox();
   rotation.setFromEuler(new Euler(...(piece.rotation??[0,0,0])));
   matrix.compose(new Vector3(...piece.position),rotation,new Vector3(...piece.size));
   const bounds=g.boundingBox!.clone().applyMatrix4(matrix),size=bounds.getSize(new Vector3());

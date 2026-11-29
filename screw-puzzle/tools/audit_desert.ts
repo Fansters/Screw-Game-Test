@@ -1,5 +1,5 @@
 import "../src/game/allLevels.ts";
-// Rebuild after changing Route 66 geometry or screw placements.
+// Rebuild after changing Route 67 geometry or screw placements.
 // The game loads these static results; tests independently check the meshes.
 import { writeFileSync } from "node:fs";
 import { DESERT_MOUNTS } from "../src/game/allLevels.ts";

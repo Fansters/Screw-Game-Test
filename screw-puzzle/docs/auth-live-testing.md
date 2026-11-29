@@ -126,7 +126,7 @@ Focused automated coverage checks cloud RLS/Google guards, stale-write fencing, 
 ## Squarer UI and balanced navbar — 0.1.42
 
 - Check menu, player-card, gallery and button corners: cosmetic radii are halved. The screw matching boxes, sockets and screw caps retain their previous rounding.
-- Medium now has five levels; Hard has Lakeside Camp (1), Route 66 Gas Stop (2), Egyptian Oasis (3). Easy remains Arctic (1). Solo/co-op galleries and HUD labels agree; existing cloud saves and public records remain on the same world IDs.
+- Medium now has five levels; Hard has Lakeside Camp (1), Route 67 Gas Stop (2), Egyptian Oasis (3). Easy remains Arctic (1). Solo/co-op galleries and HUD labels agree; existing cloud saves and public records remain on the same world IDs.
 - At UI sizes 85%, 100% and 115%, the abilities stay exactly centred. Reset camera is adjacent left, level/difficulty adjacent right, counter far left and timer far right. Co-op ping/latency remain at the timer end. Check narrow phones, tablet and desktop, including a reconnecting label and opening ability help. Timing and reset-camera behavior are unchanged.
 - The account card says Player card, centred, without a close icon or Refresh sign-in options. Escape, outside-click and Keep playing still dismiss it; Google login and profile editing are unchanged.
 

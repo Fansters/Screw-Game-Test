@@ -72,7 +72,7 @@ Frontend version 0.1.38 uses room protocol 31. Deploy matching Vercel and Render
 
 ## Difficulty groups and cooldown hints (0.1.39)
 
-All current boards and stable world IDs are retained. Visible level numbers now start at 1 inside Easy (Arctic), Medium (Cottage, Route 66, Construction, Carnival, Zoo, Castle) and Hard (Lakeside Camp, Egyptian Oasis). This is presentation metadata: results and checkpoint keys do not move or reset.
+All current boards and stable world IDs are retained. Visible level numbers now start at 1 inside Easy (Arctic), Medium (Cottage, Route 67, Construction, Carnival, Zoo, Castle) and Hard (Lakeside Camp, Egyptian Oasis). This is presentation metadata: results and checkpoint keys do not move or reset.
 
 Find a Match now has unlimited uses, with one minute between successful hints. Its actual use count is still shown on results. Menus, refresh and time outside a solo level do not restart the cooldown; the absolute deadline is stored with the checkpoint. Old checkpoints without that field still resume. Co-op shares a server-enforced cooldown, retained on reconnect and leader handoff. The existing three extra boxes are unchanged.
 

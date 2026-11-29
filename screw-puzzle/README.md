@@ -1,10 +1,16 @@
 # Screw it!
 
-A mobile-first 3D screw puzzle built with React, Three.js, React Three Fiber and Vite. Thirteen worlds are available in solo and co-op. Easy: Arctic Expedition (1, 150 screws), Jungle Temple (2, 144). Medium: Christmas Cottage (1, 240), Construction Crew (2, 204), Zoo Adventure Park (3, 231), Royal Castle Courtyard (4, 225), Autumn Countryside (5, 180). Hard: Lakeside Camp (1, 240), Route 66 Gas Stop (2, 216), Carnival Fairground (3, 240), Egyptian Oasis (4, 198), Sakura Sanctuary (5, 216), Wild West Junction (6, 216). Jungle uses six existing screw colours; the other worlds retain twelve. Moonbase Odyssey and Titanic remain retired.
+A mobile-first 3D screw puzzle built with React, Three.js, React Three Fiber and Vite. Thirteen worlds are available in solo and co-op. Easy: Arctic Expedition (1, 150 screws), Jungle Temple (2, 144). Medium: Christmas Cottage (1, 240), Construction Crew (2, 204), Zoo Adventure Park (3, 231), Royal Castle Courtyard (4, 225), Autumn Countryside (5, 180). Hard: Lakeside Camp (1, 240), Route 67 Gas Stop (2, 216), Carnival Fairground (3, 240), Egyptian Oasis (4, 198), Sakura Sanctuary (5, 216), Wild West Junction (6, 216). Jungle uses six existing screw colours; the other worlds retain twelve. Moonbase Odyssey and Titanic remain retired.
 
 ## Run and validate
 
-Current release **0.1.52** adds [Wild West Junction](docs/level-western.md), Hard Level 6: a furnished frontier town, water tower, mine, covered wagon, horse corral and curved railway. It has **216 screws**, **158 removable assemblies** and **330,142 scenery triangles**, textured materials and cached soft shadows. The online board/cloud catalog is registered. Deploy matching Vercel and Render revisions for room protocol **40**; no new environment variables. Production build/lint remain skipped. Low/High quality settings were discussed and are not implemented.
+Current release **0.1.55** upgrades and rebrands [Route 67 Gas Stop](docs/route67-visual-upgrade.md), with richer materials, balanced daylight, cached shadows and four small ambient effects. Its 216-screw Hard puzzle and stable `desert` identity remain unchanged. Result-screen secondary buttons now have opaque cream backgrounds and readable plum text. Frontend-only; room protocol stays **40**, with no new environment variables or database/Render changes. Production build/lint remain skipped.
+
+Release **0.1.54** balances daylight between Low and High and fixes excessive brightness after a Low → High material switch. [Lakeside Camp's visual upgrade](docs/campsite-visual-upgrade.md) adds richer surfaces, smoother tree canopies, cached shadows and four small ambient effects while retaining its 240 screws and Hard layout.
+
+Release **0.1.53** adds [Low / High graphics quality](docs/graphics-quality.md) in Settings, saved per device and switchable during solo/co-op without restarting. Low reduces 3D resolution, optional surface effects, decorative shadows and particle counts while retaining the puzzle, colours, opaque covers, physics and sharp UI.
+
+Release **0.1.52** adds [Wild West Junction](docs/level-western.md), Hard Level 6: a furnished frontier town, water tower, mine, covered wagon, horse corral and curved railway. It has **216 screws**, **158 removable assemblies** and **330,142 scenery triangles**, textured materials and cached soft shadows. The online board/cloud catalog is registered. Adding this world required matching Vercel and Render revisions for room protocol **40**.
 
 Release **0.1.51** lets the co-op leader choose a current box colour before Find a Match searches: their own box, their partner's or the shared lifeline. Failed searches and cancellation do not start the one-minute cooldown. It also removes the screwdriver cursor and native blue touch highlights while keeping keyboard focus visible. Sakura's [visual pilot](docs/sakura-visual-pilot.md) stays unchanged.
 
@@ -82,7 +88,7 @@ Lakeside Camp is a complete meadow diorama with a canvas tent, furnished camper 
 
 Saves for the 240-screw layouts use versioned storage keys. Previous level clears remain completed, while older checkpoints are not replayed against redesigned layouts. Legacy device times are no longer recorded or displayed; they are read only to preserve early cottage completion badges.
 
-## Route 66 and inventory warning
+## Route 67 and inventory warning
 
 The desert level follows the supplied diorama concept: a cream shop with striped awning, red canopy and fuel pumps, teal vintage car, motel starburst sign, utility poles, sandstone mesa, flowering cacti, barrels, repair supplies and removable road tiles. The hollow shop contains shelves, coolers, a counter and till. Luggage covers car-roof fixings; pump globes conceal face-plate bolts. Sand and sandstone foundations detach too. All 138 assemblies use Rapier and the one-second smoke lifecycle. Its fixings prioritize natural, readable spacing; visible opening counts can vary between levels. Level 3 now uses 216 screws instead of padding its layout to 240.
 
