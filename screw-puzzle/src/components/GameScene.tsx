@@ -12,6 +12,7 @@ import { SCREW_HEAD_FACE_Z } from "../scene/screwDimensions";
 import { pickSceneTarget } from "../scene/picking";
 import { createScrewGestures } from "../scene/screwGestures";
 import { isScrewAccessible } from "../game/rules";
+import SakuraLighting from "./SakuraLighting";
 import House from "./House";
 import CampsiteAmbience from "./CampsiteAmbience";
 import ScrewField from "./ScrewField";
@@ -263,8 +264,8 @@ function SceneContents({ level = "cottage", resetCameraSequence, logical, fallin
   }, [gl, gestures, playable, round, onPreview]);
   return <>
     <PerspectiveCamera makeDefault position={TITLE_CAMERA} fov={42} near={0.1} far={65} zoom={Math.min(1, size.width / size.height / (level === "titanic" ? 1.12 : 0.85))} />
-    <ambientLight intensity={0.55} /><hemisphereLight args={["#fff7e7", "#8cabb5", 0.9]} />
-    <directionalLight position={[5, 10, 7]} intensity={2.3} /><directionalLight position={[-6, 5, -5]} intensity={0.85} color="#d7eeff" />
+    {level === "sakura" ? <SakuraLighting revision={`${logical.removedParts.length}:${fadedPart ?? ""}`} readPhysics={() => physicsFrame.current} /> : <><ambientLight intensity={0.55} /><hemisphereLight args={["#fff7e7", "#8cabb5", 0.9]} />
+    <directionalLight position={[5, 10, 7]} intensity={2.3} /><directionalLight position={[-6, 5, -5]} intensity={0.85} color="#d7eeff" /></>}
     {(level !== "titanic" || view === "title") && <FloatingTitle text={levelIdentity(level)?.title ?? "Screw it!"} menu={view === "title"} height={level === "sakura" ? 8.1 : level === "autumn" ? 8.1 : level === "jungle" ? 8.3 : level === "oasis" ? 7.8 : level === "arctic" ? 8.1 : level === "castle" ? 8.6 : level === "space" ? 8.8 : level === "carnival" ? 9.4 : level === "zoo" ? 7.4 : undefined} />}
     <House key={`house-${round}`} level={level} removedParts={logical.removedParts} fallingParts={fallingParts}
       outlinedPart={outlinedPart} fadedPart={fadedPart} readPhysics={() => physicsFrame.current} looseNow={looseNow}
@@ -285,7 +286,7 @@ export default function GameScene(props: GameSceneProps) {
   const activePreview = props.playable && preview?.round === props.round && !props.logical.removedParts.includes(preview.part) ? preview : null;
   const remaining = activePreview ? props.logical.screws.filter((screw) => screw.attachedTo === activePreview.part && !screw.removed).length : 0;
   return <section className={`scene${props.level === "space" ? " space-scene" : ""}`} aria-label={`3D puzzle: ${levelIdentity(props.level ?? "cottage")?.title ?? "Screw it!"}`}>
-    <Canvas dpr={[1, phone ? 1.25 : 1.5]} camera={{ position: TITLE_CAMERA, fov: 42, near: 0.1, far: 65 }}>
+    <Canvas shadows={props.level === "sakura" ? "percentage" : false} dpr={[1, phone ? 1.25 : 1.5]} camera={{ position: TITLE_CAMERA, fov: 42, near: 0.1, far: 65 }}>
       <Suspense fallback={null}><SceneContents {...props} outlinedPart={activePreview?.part} onPreview={setPreview} hintMarkerRef={hintMarkerRef} /></Suspense>
     </Canvas>
     <div ref={hintMarkerRef} hidden className="match-hint-marker" aria-hidden="true"><span className="hint-ring" /><span className="hint-pointer">▼</span><span className="hint-edge">➜</span></div>

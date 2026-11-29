@@ -15,6 +15,8 @@ export function showPartAppearance(part: Object3D, faded: boolean, outlined: boo
   part.traverse((object) => {
     if (!(object instanceof Mesh)) return;
     if (faded) {
+      const castShadow=object.castShadow;object.castShadow=false;
+      restore.push(()=>{object.castShadow=castShadow;});
       const original = object.material;
       const copies = (Array.isArray(original) ? original : [original]).map(transparentCopy);
       object.material = Array.isArray(original) ? copies : copies[0];
