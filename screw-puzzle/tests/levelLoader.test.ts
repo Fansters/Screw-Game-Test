@@ -82,3 +82,9 @@ test("jungle scenery loads only on selection and releases source and render grap
  lease.release();await delay(750);assert.equal(LEVEL_MODELS.jungle,undefined);assert.equal(disposed.size,buffers.size);
  const next=await acquireLevel("jungle");assert.notEqual(LEVEL_MODELS.jungle,model);assert.deepEqual(levelData("jungle").template,template);next.release();await delay(750);
 });
+
+test("autumn loads on selection, releases source/merged geometry and rebuilds the same puzzle",async()=>{
+ const lease=await acquireLevel("autumn"),model=LEVEL_MODELS.autumn,template=levelData("autumn").template;assert.equal(template.length,180);
+ const buffers=new Set([...model.pieces.flatMap(p=>p.geometry?[p.geometry]:[]),...modelBatches("autumn").map(b=>b.geometry)]),disposed=new Set();for(const g of buffers)g.addEventListener("dispose",()=>disposed.add(g));
+ lease.release();await delay(750);assert.equal(LEVEL_MODELS.autumn,undefined);assert.equal(disposed.size,buffers.size);const next=await acquireLevel("autumn");assert.notEqual(LEVEL_MODELS.autumn,model);assert.deepEqual(levelData("autumn").template,template);next.release();await delay(750);
+});

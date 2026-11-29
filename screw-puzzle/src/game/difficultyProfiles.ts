@@ -8,3 +8,9 @@ export const EASY_PROFILE = Object.freeze({
     plannedTrayPeak: 1,
     colors: ["red", "blue", "yellow", "purple", "pink", "cyan"] as const,
 });
+
+/** Autumn is the first world authored against the measured Medium targets. */
+export const MEDIUM_PROFILE = Object.freeze({
+ screwBudget: [165, 189] as const, openingExposure: [.20, .30] as const,
+ typicalCoverDepth: [2, 4] as const, openingMatches: [1, 2] as const, plannedTrayPeak: 2,
+});

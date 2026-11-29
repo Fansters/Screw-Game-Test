@@ -36,9 +36,9 @@ export default function GameControls({ muted, toggle, onReset, onLeave, resetDis
     <div className={`game-controls${home ? " home-controls" : ""}`} role="group" aria-label="Game controls">
       {home ? <button ref={launcher} className="icon-button settings-launch" type="button" onClick={() => settings.current?.showModal()}
         aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="game-settings"><svg viewBox="0 0 32 32" aria-hidden="true">{gear}</svg></button> :
-        <button ref={launcher} className="icon-button game-menu-launch" type="button" aria-label="Open game menu" title="Game menu"
+        <button ref={launcher} className="icon-button game-menu-launch" type="button" aria-label="Open game menu" title="Pause menu"
           aria-haspopup="dialog" aria-controls="game-menu" onClick={() => menu.current?.showModal()}>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18M7 16h18M7 23h18" /></svg>
+          <svg className="pause-symbol" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="6" width="5" height="20" rx="1.5" /><rect x="19" y="6" width="5" height="20" rx="1.5" /></svg>
         </button>}
     </div>
     {home && showHomeActions && <nav className="home-actions" aria-label="More ways to play">

@@ -22,6 +22,7 @@ import type { LevelId } from "./game/types";
 import { soloRoute, soloRouteUrl } from "./game/soloRoute";
 import { GAME_VERSION } from "./game/version";
 import "./App.css";
+import "./menu-polish.css";
 
 type Session = { level: LevelId; initial: SoloInitial; lease: LevelLease; cloud?:CloudSession };
 export default function App() {

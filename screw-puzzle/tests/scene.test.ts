@@ -10,6 +10,7 @@ import { WINDOW_BLINDS } from "../src/scene/furnishings.ts";
 import { modelBatches } from "../src/scene/modelBatches.ts";
 const MODEL_BATCHES=modelBatches("cottage");
 import { headGeometry } from "../src/components/screwGeometry.ts";
+import { SCREW_RENDER_SCALE } from "../src/game/screwScale.ts";
 import { DEMO_LEVEL, SCREW_SCALE } from "../src/game/allLevels.ts";
 import { createInitialState, isScrewAccessible } from "../src/game/rules.ts";
 import { BATHROOM_IDS, CHEST_PART_IDS, DECOR_IDS, FLOOR_BEAMS, FRAME_POSTS, FURNISHING_IDS, GROUND_IDS, INTERIOR_DOORS, PARTITION_IDS, ROOF_IDS, TILE_IDS, WALL_IDS } from "../src/game/types.ts";
@@ -299,7 +300,7 @@ test("touch assistance finds a nearby instanced head but rejects covered, locked
   field.userData.screwIds = [screw.id];
   const pose = new Object3D();
   function placeHead() {
-    pose.position.set(...screw.position); pose.scale.setScalar(SCREW_SCALE); pose.updateMatrix();
+    pose.position.set(...screw.position); pose.scale.setScalar(SCREW_RENDER_SCALE); pose.updateMatrix();
     field.setMatrixAt(0, pose.matrix); field.computeBoundingSphere(); scene.updateMatrixWorld(true);
   }
   scene.add(field); placeHead();

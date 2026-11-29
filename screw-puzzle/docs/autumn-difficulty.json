@@ -1,0 +1,36 @@
+{
+  "level": "autumn",
+  "difficulty": "medium",
+  "screws": 180,
+  "owners": 122,
+  "pieces": 3774,
+  "sceneryTriangles": 346936,
+  "palette": [
+    "red",
+    "blue",
+    "yellow",
+    "green",
+    "orange",
+    "purple",
+    "brown",
+    "pink",
+    "grey",
+    "cyan",
+    "black",
+    "lime"
+  ],
+  "initiallyClearExtraction": 91,
+  "orbitSampledVisible": 54,
+  "orbitSampledVisiblePercent": 30,
+  "coverDepthCounts": {
+    "0": 64,
+    "1": 21,
+    "2": 15,
+    "3": 11,
+    "4": 9,
+    "5": 2
+  },
+  "maxCoverDepth": 5,
+  "openingTargetMet": true,
+  "notes": "Depth counts describe physical extraction chains, including buried foundations. Visibility is sampled across orbit views, not one screenshot. Run tests/autumn.test.ts separately for full winning routes, actual viewing paths, spacing, attachment and physics."
+}

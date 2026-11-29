@@ -6,6 +6,7 @@ import { newRunId, isRunId } from "../src/game/runId.ts";
 const player = "00000000-0000-4000-8000-000000000001", other = "00000000-0000-4000-8000-000000000002";
 const finish = () => ({runId:newRunId(),boardId:casualBoardId("cottage"),level:"cottage" as const,elapsedMs:123456,extraBoxUses:2,findMatchUses:1,resumed:true,screwCount:240});
 test("casual results validate current layouts, integer time and ability metadata", () => {
+  assert.equal(casualBoardId("autumn"),"autumn:layout-1:casual-1");assert.ok(isCasualFinish({...finish(),boardId:casualBoardId("autumn"),level:"autumn",screwCount:180}));assert.equal(isCasualFinish({...finish(),boardId:casualBoardId("autumn"),level:"autumn",screwCount:177}),false);
   const f = finish(); assert.ok(isRunId(f.runId)); assert.notEqual(newRunId(),f.runId);
   assert.equal(isCasualFinish({...f,findMatchUses:65536}),true);
   for(const findMatchUses of [-1,1.5,2147483648,Infinity]) assert.equal(isCasualFinish({...f,findMatchUses}),false);

@@ -29,6 +29,7 @@ for (let bay = 1; bay <= 8; bay += 1) {
 }
 
 function generateColorPuzzle(level: LevelId, seed: number, template: readonly Screw[], opening: ReadonlySet<string> | undefined, legacyTitanicLayout: boolean) {
+  if (level === "autumn") return generateLayeredPuzzle(seed, template, opening, true);
   if (level === "jungle") return generateLayeredPuzzle(seed, template, opening, true, EASY_PROFILE.openingMatches);
   if (level === "cottage") return generatePuzzle(seed, template);
   if (level === "oasis") return generateLayeredPuzzle(seed, template, opening, true);

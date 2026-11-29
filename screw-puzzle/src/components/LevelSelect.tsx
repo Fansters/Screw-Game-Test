@@ -162,15 +162,16 @@ export default function LevelSelect({ onBack, onSelect, mode = "solo" }: {
 
   function chooseDifficulty(next: Difficulty) {
     if (next === selectedDifficulty) return;
-    stopSettling.current(); clearTimeout(tabTimer.current); setSelectedDifficulty(next);
+    stopSettling.current(); clearTimeout(tabTimer.current);
+    setSelectedDifficulty(next);
     if (reducedMotion()) { setActive(0); setDifficulty(next); setTabPhase("stable"); return; }
     // Keep the outgoing cards for their short fade. Rapid switches replace the
     // pending destination; unmount cancels both stages. Never play a fading card.
     setTabPhase("out");
     tabTimer.current = setTimeout(() => {
       setActive(0); setDifficulty(next); setTabPhase("in");
-      tabTimer.current = setTimeout(() => setTabPhase("stable"), 340);
-    }, 160);
+      tabTimer.current = setTimeout(() => setTabPhase("stable"), 720);
+    }, 180);
   }
 
   function browse(index: number, keyboard = false) {
@@ -205,7 +206,9 @@ export default function LevelSelect({ onBack, onSelect, mode = "solo" }: {
     </header>
     {mode==="solo"&&<div className="level-save-account-note">{account.restoring||cloud.loading?"Loading cloud progress…":cloud.error?<><span role="status">{cloud.error}</span><button type="button" onClick={cloud.refresh}>Retry</button></>:account.playerId?"Your progress follows your account.":<button type="button" onClick={account.open}>Sign in to save your progress</button>}</div>}
     <div className="world-atmosphere" aria-hidden="true">{Array.from({length:6},(_,index) => <span key={index} style={{"--prop":index} as CSSProperties}><svg viewBox="0 0 48 72"><path d="M19 34h10v30l-5 5-5-5z" fill="currentColor" opacity=".6"/><circle cx="24" cy="24" r="19" fill="currentColor"/><path d="M14 24h20M24 14v20" stroke="#fff" strokeWidth="5" strokeLinecap="round"/></svg></span>)}</div>
-    <div className="difficulty-tabs" role="tablist" aria-label="World difficulty">{tabs.map((tab,index) => <button key={tab} id={`difficulty-${tab}`} data-difficulty={tab} role="tab" type="button" aria-selected={selectedDifficulty === tab} aria-controls="worlds-list" tabIndex={selectedDifficulty === tab ? 0 : -1}
+    <div className="difficulty-tabs" role="tablist" aria-label="World difficulty" style={{ "--active-tab": DIFFICULTIES.indexOf(selectedDifficulty) } as CSSProperties}>
+      <span className="difficulty-liquid" aria-hidden="true"><span key={selectedDifficulty} className="liquid-surface" /></span>
+      {tabs.map((tab,index) => <button key={tab} id={`difficulty-${tab}`} data-difficulty={tab} role="tab" type="button" aria-selected={selectedDifficulty === tab} aria-controls="worlds-list" tabIndex={selectedDifficulty === tab ? 0 : -1}
       onClick={() => chooseDifficulty(tab)} onKeyDown={event => {
         const next = event.key === "ArrowRight" ? (index+1)%3 : event.key === "ArrowLeft" ? (index+2)%3 : event.key === "Home" ? 0 : event.key === "End" ? 2 : null;
         if (next === null) return; event.preventDefault(); chooseDifficulty(tabs[next]); document.getElementById(`difficulty-${tabs[next]}`)?.focus();
@@ -217,7 +220,7 @@ export default function LevelSelect({ onBack, onSelect, mode = "solo" }: {
         const cleared = completed.has(id);
         const action = mode === "multiplayer" ? "Choose level" : save ? "Resume puzzle" : cleared ? "Play again" : "Let's play";
         return <li ref={node => { cards.current[index] = node; }} key={id} className={active === index ? "active-level" : ""}
-          style={{ "--level-accent": presentation.accent } as CSSProperties}>
+          style={{ "--level-accent": presentation.accent, "--card-order": Math.min(index, 3) } as CSSProperties}>
           <article className="level-card" aria-label={`${difficulty} level ${index + 1}: ${title}`} onFocusCapture={() => setActive(index)}>
             <div className="level-card-top"><span className="level-number">Level {index + 1}</span>
               <span className={`level-badge${cleared ? " cleared" : ""}`}>{cleared ? "✓ Cleared" : save ? "◷ In progress" : "✦ Open"}</span></div>

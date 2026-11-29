@@ -162,3 +162,21 @@ Publish matching frontend/Render source revisions for protocol 34. The Jungle ca
 - Repeat in co-op using the correct owner for an active reserved colour. Both peers must receive the accepted removal; shared free slots and ordinary owner rules remain unchanged.
 - Truly covered heads must still reject collection. Check a close roof/panel cover and removal as its falling piece moves away.
 - Resume an existing layout-2 Jungle or layout-3 Camp checkpoint: seeded colours, initial boxes and queues remain the same; corrected visible screws are now available earlier. Other worlds are unchanged. No migration or new environment variables; deploy matching frontend/Render for protocol 37.
+
+## Game menus and liquid tabs — 0.1.47
+
+- Home: inspect the framed green Start, raised cream secondary actions, corner fixings, hover/press sheen and subtle floating screw props. Check 320px phones, tablet, desktop and short landscape, plus UI sizes 85–115%. Background still uses screenshots and the floating title, not eager level geometry.
+- Level select: Medium remains default and has four worlds. Switch rapidly between Easy/Medium/Hard: the selected surface should flow/stretch, colour layers sweep and incoming cards settle in sequence. Old fading cards are inert. Hard now includes Carnival as Level 3 and Oasis as Level 4; Medium Zoo/Castle become 3/4. Solo and co-op selection use the same metadata.
+- With reduced motion enabled, tabs/cards/props and the world picker should settle immediately. Arrow keys/Home/End on the difficulty tabs and horizontal card navigation still work.
+- Home Leaderboard: use the custom world picker by mouse/touch and keyboard. Arrow keys/Home/End/type-ahead highlight options; Enter/Space commit. Escape closes the picker first, then the leaderboard; outside click and the visible close control still work. Choosing Carnival must request carnival:layout-2:casual-1, never reset or move its records. In a running level, there is no world picker.
+- Enter a level: verify the pause symbol opens the existing menu. Confirm physical counter/time-group centring and the centred ability hub on 320–390px screens at 85%, 100% and 115%. Verify the same with co-op connection/player labels. Menu timekeeping is unchanged.
+- Screw meshes should be uniformly 10% smaller, including the rounded crown, cross and shaft. Tap the previously reported Jungle stair fixing on a phone; touch assistance, hint outlines and travel origins must still align. Rules, extraction, saves and colour/box sequences are unchanged.
+
+No new environment variables or database migration. Room protocol remains 37; the UI release does not require a room-server protocol rollout. Focused tests and no-emit TypeScript replace build/lint and unchanged-level audits.
+
+## Autumn Countryside — 0.1.48
+
+- Publish matching Vercel and Render revisions (room protocol 38); no new environment variables. The additive cloud/board catalog migration is already applied.
+- In solo and co-op, Medium contains Autumn Countryside as Level 5. Check the barn/roof/loft/doors, windmill, tractor, harvest details and side-facing screws. A Google account should save/resume the same 180-screw world on another device and publish a real completed solo time to its own board.
+- Switch difficulty tabs quickly: the control remains liquid, with no moving background washes. Verify phone swipe and reduced-motion behavior.
+- Check owned co-op boxes, partner ping, reconnect and next-round readiness in Autumn. Local automatic tests cover the full route; physical-device feel and a genuine Google finish remain acceptance checks.

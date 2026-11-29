@@ -36,7 +36,7 @@ export function parseCommand(data: string): RoomCommand | null {
       if (!("round" in value) || typeof value.round !== "number" || !Number.isSafeInteger(value.round)) break;
       if (value.type === "reset") return { type: "reset", round: value.round, lobby: "lobby" in value && value.lobby === true };
       if (value.type === "level" || value.type === "propose") {
-        if ("level" in value && isLevelId(value.level)) return { type: value.type, round: value.round, level: value.level };
+        if ("level" in value && isLevelId(value.level)) return value.type === "level" ? { type: "level", round: value.round, level: value.level } : { type: "propose", round: value.round, level: value.level };
         break;
       }
       if(value.type === "approve" || value.type === "next-ready") {

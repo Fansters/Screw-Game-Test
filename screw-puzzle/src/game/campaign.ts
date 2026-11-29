@@ -8,12 +8,13 @@ export const CAMPAIGN_LEVELS = [
   { id: "campsite", title: "Lakeside Camp", difficulty: "hard", available: true },
   { id: "desert", title: "Route 66 Gas Stop", difficulty: "hard", available: true },
   { id: "construction", title: "Construction Crew", difficulty: "medium", available: true },
-  { id: "carnival", title: "Carnival Fairground", difficulty: "medium", available: true },
+  { id: "carnival", title: "Carnival Fairground", difficulty: "hard", available: true },
   { id: "zoo", title: "Zoo Adventure Park", difficulty: "medium", available: true },
   { id: "castle", title: "Royal Castle Courtyard", difficulty: "medium", available: true },
   { id: "arctic", title: "Arctic Expedition", difficulty: "easy", available: true },
   { id: "jungle", title: "Jungle Temple", difficulty: "easy", available: true },
   { id: "oasis", title: "Egyptian Oasis", difficulty: "hard", available: true },
+  { id: "autumn", title: "Autumn Countryside", difficulty: "medium", available: true },
 ] as const;
 
 const grouped = {

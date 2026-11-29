@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
-import { CAMPAIGN_LEVELS, DIFFICULTIES, levelsForDifficulty } from "../game/campaign";
+import { CAMPAIGN_LEVELS } from "../game/campaign";
 import type { LevelId } from "../game/types";
 import OnlineLeaderboard from "./OnlineLeaderboard";
 import { useBackdropDismiss } from "./useBackdropDismiss";
+import WorldSelect from "./WorldSelect";
 const trophy = <path d="M11 6h10v7a5 5 0 0 1-10 0V6Zm0 3H6v2a5 5 0 0 0 5 5m10-7h5v2a5 5 0 0 1-5 5m-5 2v7m-5 1h10" />;
 
 export default function SoloLeaderboard({ activeLevel, allowLevelSelection = false, launcherClass = "icon-button" }: {
@@ -24,9 +25,7 @@ export default function SoloLeaderboard({ activeLevel, allowLevelSelection = fal
         <form method="dialog"><button className="icon-button card-close" type="submit" aria-label="Close leaderboard" autoFocus><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m9 9 14 14M23 9 9 23" /></svg></button></form>
       </header>
       <div className="help-content leaderboard-content">
-        {allowLevelSelection ? <label className="leaderboard-level">Level<select value={level} onChange={event => setSelected(event.target.value as LevelId)}>
-          {DIFFICULTIES.map(difficulty => <optgroup key={difficulty} label={difficulty[0].toUpperCase() + difficulty.slice(1)}>{levelsForDifficulty(difficulty).map(({id,title},index) => <option key={id} value={id}>Level {index + 1} · {title}</option>)}</optgroup>)}
-        </select></label> : <h3 className="leaderboard-world">{title}</h3>}
+        {allowLevelSelection ? visible && <WorldSelect value={level} onChange={setSelected} /> : <h3 className="leaderboard-world">{title}</h3>}
         {visible && <OnlineLeaderboard level={level} />}
       </div>
     </dialog>

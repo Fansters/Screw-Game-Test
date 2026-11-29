@@ -139,7 +139,7 @@ export default function OnlineGame({ onBack }: { onBack: (levels: boolean) => vo
   function selectLevel(level: LevelId) {
     setLevelsOpen(false);
     enable();
-    if (snapshot) send({ type: snapshot.game.status === "playing" ? "level" : "propose", round, level });
+    if (snapshot) send(snapshot.game.status === "playing" ? { type: "level", round, level } : { type: "propose", round, level });
     else room.open(level);
   }
   function start() {

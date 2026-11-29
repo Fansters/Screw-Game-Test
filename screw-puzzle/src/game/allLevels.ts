@@ -64,3 +64,8 @@ import {createJungleModel} from "../scene/jungleModel.ts";
 import {JUNGLE_BLOCKERS,JUNGLE_EXPOSED_IDS} from "../scene/jungleAudit.ts";
 const jungle=createJungleModel();installLevel("jungle",jungle,{blockers:JUNGLE_BLOCKERS,exposed:JUNGLE_EXPOSED_IDS});
 export const JUNGLE_MODEL=jungle.model,JUNGLE_MOUNTS=jungle.mounts;
+
+import {createAutumnModel} from "../scene/autumnModel.ts";
+import {AUTUMN_BLOCKERS,AUTUMN_EXPOSED_IDS} from "../scene/autumnAudit.ts";
+const autumn=createAutumnModel();installLevel("autumn",autumn,{blockers:AUTUMN_BLOCKERS,exposed:AUTUMN_EXPOSED_IDS});
+export const AUTUMN_MODEL=autumn.model,AUTUMN_MOUNTS=autumn.mounts;

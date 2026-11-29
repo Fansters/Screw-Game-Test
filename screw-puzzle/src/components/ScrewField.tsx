@@ -5,7 +5,7 @@ import { Color, Object3D, Quaternion, Vector3 } from "three";
 import type { InstancedMesh } from "three";
 import type { GameState } from "../game/types";
 import { SCREW_COLORS } from "../game/colors";
-import { SCREW_SCALE } from "../game/screwScale";
+import { SCREW_RENDER_SCALE, SCREW_SCALE } from "../game/screwScale";
 import { SCREW_PULL_DISTANCE } from "../scene/screwDimensions";
 import { headGeometry, recessGeometry, shaftGeometry } from "./screwGeometry";
 import { SCREW_SPIN_MS } from "../animation/sequence";
@@ -51,7 +51,7 @@ export default function ScrewField({ game, wiggleRef }: {
     for (let index = 0; index < count; index += 1) {
       const pose = poses[index];
       transform.position.copy(pose.position); transform.quaternion.copy(pose.orientation);
-      transform.scale.setScalar(initialElapsed[index] >= SPIN_SECONDS ? 0 : SCREW_SCALE);
+      transform.scale.setScalar(initialElapsed[index] >= SPIN_SECONDS ? 0 : SCREW_RENDER_SCALE);
       transform.updateMatrix();
       for (const ref of meshRefs.current) ref.current?.setMatrixAt(index, transform.matrix);
       const palette = SCREW_COLORS[pose.color];
@@ -77,7 +77,7 @@ export default function ScrewField({ game, wiggleRef }: {
         transform.position.copy(pose.position).addScaledVector(pose.normal, SCREW_SCALE * SCREW_PULL_DISTANCE * t);
         twist.setFromAxisAngle(axis, t * Math.PI * 6);
         transform.quaternion.copy(pose.orientation).multiply(twist);
-        transform.scale.setScalar(SCREW_SCALE * (1 - Math.max(0, (t - 0.8) / 0.2)));
+        transform.scale.setScalar(SCREW_RENDER_SCALE * (1 - Math.max(0, (t - 0.8) / 0.2)));
       } else {
         if (wiggles.current[index] < 0) continue;
         wiggles.current[index] = Math.min(0.34, wiggles.current[index] + delta);
@@ -86,7 +86,7 @@ export default function ScrewField({ game, wiggleRef }: {
         transform.position.copy(pose.position).addScaledVector(pose.normal, 0.035 * bounce);
         twist.setFromAxisAngle(axis, bounce * 0.15);
         transform.quaternion.copy(pose.orientation).multiply(twist);
-        transform.scale.setScalar(SCREW_SCALE);
+        transform.scale.setScalar(SCREW_RENDER_SCALE);
         if (t === 1) wiggles.current[index] = -1;
       }
       transform.updateMatrix();

@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import type { ThreeEvent } from "@react-three/fiber";
 import type { Group } from "three";
 import { Quaternion, Vector3 } from "three";
-import { SCREW_SCALE } from "../game/screwScale";
+import { SCREW_RENDER_SCALE } from "../game/screwScale";
 import { SCREW_PULL_DISTANCE } from "../scene/screwDimensions";
 import { headGeometry, recessGeometry, shaftGeometry } from "./screwGeometry";
 
@@ -44,7 +44,7 @@ export default function Screw({ position, normal, color, recessColor, removing, 
   if (finished) return null;
 
   return (
-    <group position={position} quaternion={orientation} scale={SCREW_SCALE}>
+    <group position={position} quaternion={orientation} scale={SCREW_RENDER_SCALE}>
       <group ref={movingPart}>
         {/* Only the head is pickable; shafts and tips never accept clicks. */}
         <group onClick={selectable ? onClick : undefined}>
