@@ -6,6 +6,7 @@ import FinishLeaderboard from "./OnlineFinishNotice";
 import type { FinishReceipt } from "./OnlineLeaderboard";
 import { LIFELINE_COUNT } from "../animation/run";
 import GameScene from "./GameScene";
+import NightShiftIntro from './NightShiftIntro';
 import type { HintControls } from "./GameScene";
 import AbilityButtons from "./AbilityButtons";
 import GameUI from "./GameUI";
@@ -21,7 +22,7 @@ import type { PartId } from "../game/types";
 import { generateSoloPuzzle } from "../game/soloLevels";
 import { createRun, currentFrame, elapsedRunTime, runReducer } from "../animation/run";
 import { canOpenBonusBox } from "../game/rules";
-import { CAMPAIGN_LEVELS, recordLevelClear } from "../game/campaign";
+import { levelIdentity, recordLevelClear } from "../game/campaign";
 import type { LevelId } from "../game/campaign";
 
 
@@ -41,6 +42,8 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
   cloud?:CloudSession;
 }) {
   const { playerId } = useAccountCard();
+  const prototype=level==='nightshift';
+  const [nightIntro,setNightIntro]=useState(prototype);
   const cloudStatus=useSyncExternalStore(cloud?.subscribe??noSubscription,cloud?.status??guestStatus);
   const cloudBlocked=cloudStatus==="offline"||cloudStatus==="retrying"||cloudStatus==="moved";
   const [finishedRun, setFinishedRun] = useState<(FinishReceipt & {round:number}) | null>(null);
@@ -63,7 +66,7 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
   const cameraArrived = useCallback((view: CameraView, round: number) => setArrival({ view, round }), []);
   const view = run.round === 0 && !run.ready ? "title" : "house";
   const cameraReady = arrival?.view === view && arrival.round === run.round;
-  const playable = run.started && run.ready && cameraReady && run.logical.status === "playing" && !confirmation && !cloudBlocked;
+  const playable = run.started && run.ready && cameraReady && run.logical.status === "playing" && !confirmation && !cloudBlocked && !nightIntro;
   const project = useRef<(id: string) => [number, number]>(() => [0, 0]);
   const getOrigin = useCallback((id: string) => project.current(id), []);
   const sceneReady = useCallback((round: number) => dispatch({ type: "ready", round }), []);
@@ -107,6 +110,7 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
   useEffect(() => {
     if (!won || recordedRound.current === round) return;
     recordedRound.current = round;
+    if(prototype)return;
     recordLevelClear(level);
     if (elapsedOnWin !== null) {
       // Capture identity only on the first winning render; never claim guest history.
@@ -116,7 +120,7 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
       void upload.then(() => setFinishedRun(previous => previous && previous.round > round ? previous : {runId:run.runId,playerId,round,error:false}))
         .catch(() => setFinishedRun(previous => previous && previous.round > round ? previous : {runId:run.runId,playerId,round,error:true}));
     }
-  }, [won, round, level, elapsedOnWin, playerId, run.runId, run.lifelines, run.abilities.findUses, run.resumed, run.logical.screws.length]);
+  }, [won, round, level, elapsedOnWin, playerId, run.runId, run.lifelines, run.abilities.findUses, run.resumed, run.logical.screws.length,prototype]);
 
   function saveProgress() {
     if (run.logical.status !== "playing") return;
@@ -163,7 +167,7 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
   useEffect(() => {
     onLoadingStage(level, revealed ? null : run.ready ? "Positioning camera" : "Warming scene");
   }, [level, revealed, run.ready, onLoadingStage]);
-  return <div className={`game-layout solo-layout${revealed ? " level-revealed" : ""}`} onPointerDownCapture={() => audio.enable()} onContextMenu={(event) => event.preventDefault()}>
+  return <div className={`game-layout solo-layout${revealed ? " level-revealed" : ""}${prototype?' prototype-night':''}`} onPointerDownCapture={() => audio.enable()} onContextMenu={(event) => event.preventDefault()}>
     <GameScene level={level} resetCameraSequence={resetCameraSequence} logical={run.logical} fallingParts={run.fallingParts} round={run.round} onFallFinished={finishFall}
       releases={run.releases} onLooseDismiss={(part) => dispatch({ type: "dismiss", part, now: performance.now() })}
       view={view} onCameraArrive={cameraArrived} playable={playable} onReady={sceneReady} onScrewSelect={selectScrew}
@@ -171,7 +175,7 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
     {run.started && cameraReady && mode !== "won" && <><GameUI game={run.display} frame={frame} waitingCount={run.logical.tray.length} />
       <GameBar key={run.round} level={level} lifelines={run.lifelines}
       canResetCamera={playable} onResetCamera={() => setResetCameraSequence(sequence => sequence + 1)}
-      progress={<><ScrewCounter removed={removedCount} total={run.logical.screws.length} /><small className="cloud-save-status" role="status">{cloud?cloudStatus==="saved"?"Cloud saved":cloudStatus==="saving"?"Saving…":"Cloud paused":"Guest · not saved"}</small></>}
+      progress={<><ScrewCounter removed={removedCount} total={run.logical.screws.length} /><small className="cloud-save-status" role="status">{prototype?'Prototype · not saved':cloud?cloudStatus==="saved"?"Cloud saved":cloudStatus==="saving"?"Saving…":"Cloud paused":"Guest · not saved"}</small></>}
       timer={<GameTimer startedAt={timerStartedAt} stoppedAt={timerStoppedAt} elapsedBefore={elapsedBefore} />}
       abilities={<AbilityButtons abilities={run.abilities} enabled={playable} message={abilityMessage}
         onFind={() => {
@@ -183,12 +187,13 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
       onBoost={() => dispatch({ type: "boost", now: performance.now() })} /></>}
     <TransferOverlay frame={frame} getOrigin={getOrigin} />
     <GameOverlay mode={mode} lossReason={run.logical.lossReason} onStart={() => {}} onRestart={restart}
-      onLevels={() => returnToTitle(true)} onHome={() => returnToTitle(false)} levelTitle={CAMPAIGN_LEVELS.find(({ id }) => id === level)!.title}
-      elapsedMs={elapsedOnWin ?? undefined} finishNotice={<FinishLeaderboard level={level} elapsedMs={elapsedOnWin ?? 0}
+      onLevels={() => returnToTitle(true)} onHome={() => returnToTitle(false)} levelTitle={levelIdentity(level)?.title??'This world'}
+      elapsedMs={elapsedOnWin ?? undefined} finishNotice={prototype?<p className="prototype-finish-note">Lighting test complete. Thanks for exploring Night Shift!</p>:<FinishLeaderboard level={level} elapsedMs={elapsedOnWin ?? 0}
         receipt={finishedRun?.round === round ? finishedRun : undefined} />} />
     <GameControls muted={muted} toggle={toggle} leaderboardLevel={level} onReset={run.started ? () => setConfirmation("reset") : undefined}
       onLeave={run.started ? () => setConfirmation("leave") : undefined} />
-    {confirmation && <ResetDialog action={confirmation} onCancel={() => setConfirmation(null)}
+    {prototype&&revealed&&nightIntro&&<NightShiftIntro onBegin={()=>setNightIntro(false)} onBack={()=>returnToTitle(true)}/>}
+    {confirmation && <ResetDialog action={confirmation} prototype={prototype} onCancel={() => setConfirmation(null)}
       onConfirm={confirmation === "reset" ? restart : () => { saveProgress(); returnToTitle(); }}
       onLevels={confirmation === "leave" ? () => { saveProgress(); returnToTitle(true); } : undefined} />}
     {cloud&&cloudBlocked&&<CloudSaveGuard session={cloud} status={cloudStatus} onLevels={()=>returnToTitle(true)} onHome={()=>returnToTitle(false)}/>}

@@ -251,5 +251,8 @@ export default function LevelSelect({ onBack, onSelect, mode = "solo" }: {
       <button className="icon-button level-next" type="button" aria-label="Next level" disabled={active === worlds.length - 1} onClick={() => browse(active + 1)}><svg viewBox="0 0 32 32" aria-hidden="true">{arrow}</svg></button>
       <span className="sr-only" role="status">{difficulty} level {active + 1} of {worlds.length}: {worlds[active]?.title}</span>
     </footer>
+    {mode==='solo'&&selectedDifficulty==='hard'&&<button className="night-lab-entry" type="button" onClick={()=>onSelect('nightshift')}>
+      <strong>Try Night Shift</strong><span>Solo lighting prototype · 24 screws · no saves or leaderboard</span>
+    </button>}
   </dialog>;
 }

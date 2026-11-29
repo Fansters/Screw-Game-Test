@@ -6,6 +6,7 @@ export type LoadStage = "Downloading level" | "Building geometry";
 async function build(level: LevelId, stage: (value: LoadStage) => void) {
   stage("Downloading level");
   switch (level) {
+    case 'nightshift': {const m=await import('../scene/nightShiftModel.ts');stage('Building geometry');installLevel(level,m.createNightShiftModel());return;}
     case "western": {
       const [m,a] = await Promise.all([import("../scene/westernModel.ts"),import("../scene/westernAudit.ts")]);
       stage("Building geometry"); installLevel(level,m.createWesternModel(),{blockers:a.WESTERN_BLOCKERS,exposed:a.WESTERN_EXPOSED_IDS}); return;

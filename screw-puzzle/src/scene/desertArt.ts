@@ -59,6 +59,7 @@ export function desertArtGeometry(piece:Piece,source:BufferGeometry,routeCenterX
 }
 
 type Maps={color:DataTexture;detail:DataTexture};
+export function createDesertMaterialLibrary(){
 const maps=new Map<DesertFinish,Maps>(),recipes=new Map<string,MeshStandardMaterialParameters>();
 function noise(x:number,y:number){let n=Math.imul(x+43,374761393)^Math.imul(y+19,668265263);n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967295;}
 function textures(kind:DesertFinish){
@@ -80,12 +81,16 @@ function textures(kind:DesertFinish){
   for(const map of[color,detail]){map.wrapS=map.wrapT=RepeatWrapping;map.generateMipmaps=true;map.minFilter=LinearMipmapLinearFilter;map.anisotropy=4;map.needsUpdate=true;}
   const result={color,detail};maps.set(kind,result);return result;
 }
-export function desertSurface(part:string,color:string){
+function surface(part:string,color:string){
   const kind=desertFinish(part,color),lit=kind==='glass',key=`${kind}:${color}`;const old=recipes.get(key);if(old)return old;
   const t=textures(kind),roughness:Record<DesertFinish,number>={sandstone:.94,asphalt:.96,plaster:.9,wood:.8,enamel:.43,chrome:.3,rubber:.94,cloth:.95,cactus:.76,glass:.35};
   const bump:Partial<Record<DesertFinish,number>>={sandstone:.025,asphalt:.015,plaster:.012,wood:.022,cloth:.01,cactus:.005,rubber:.006};
   const result:MeshStandardMaterialParameters={color:new Color(levelMaterialColor(color)),map:t.color,bumpMap:t.detail,bumpScale:bump[kind]??.002,roughness:roughness[kind],metalness:kind==='chrome'?.65:0,envMapIntensity:.35,vertexColors:true,emissive:lit?new Color(color):new Color(0),emissiveIntensity:lit?.25:0};
   recipes.set(key,result);return result;
 }
-export function releaseDesertArt(){for(const t of maps.values()){t.color.dispose();t.detail.dispose();}maps.clear();recipes.clear();}
+function release(){for(const t of maps.values()){t.color.dispose();t.detail.dispose();}maps.clear();recipes.clear();}
+return {surface,release};
+}
+const library=createDesertMaterialLibrary();
+export const desertSurface=library.surface,releaseDesertArt=library.release;
 onLevelRelease(level=>{if(level==='desert')releaseDesertArt();});

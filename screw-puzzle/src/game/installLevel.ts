@@ -15,9 +15,16 @@ export function installLevel(level: LevelId, built: BuiltModel, audit?: { blocke
   if (cottageTemplate) { registerLevelData(level, { template: cottageTemplate() }); return; }
   let mounts = built.mounts!.map((mount, index) => ({ ...mount,
     obstructedBy: audit ? [...audit.blockers[index]] : findScrewObstructions(mount, SCREW_SCALE) }));
+  if(level==='nightshift'){
+    // Fixed context cannot be removed. Iteratively reject heads requiring it,
+    // including chains whose owner would otherwise have no playable fixing.
+    for(;;){const owners=new Set(mounts.map(m=>m.attachedTo));const viable=mounts.filter(m=>m.obstructedBy.every(p=>owners.has(p)));if(viable.length===mounts.length)break;mounts=viable;}
+    if(mounts.length<24)throw Error(`Night Shift needs 24 viable heads, found ${mounts.length}`);
+    mounts=budgetFasteners(mounts,24,m=>-m.obstructedBy.length*10);
+  }
   if (level === "campsite") mounts = budgetFasteners(mounts, 240, mount => (mount.obstructedBy.length ? 100 : 0) +
     (mount.normal[1] < 0 ? 35 : mount.normal[1] < .9 ? 20 : 0) + (/^camp-(tent-|van-|meadow|foundation|dock-deck|boat)/.test(mount.attachedTo!) ? 15 : 0));
-  const palette = level === "jungle" ? EASY_PROFILE.colors : SCREW_COLOR_ORDER;
+  const palette = level === "jungle"||level==='nightshift' ? EASY_PROFILE.colors : SCREW_COLOR_ORDER;
   const template: Screw[] = mounts.map((mount, index) => ({ ...mount, id: `${level}-${index + 1}`, removed: false,
     color: palette[Math.floor(index / 3) % palette.length] }));
   registerLevelData(level, { template, opening: audit ? new Set(audit.exposed) : level === "campsite" ? new Set(findExposedScrews(createInitialState(template), level)) : undefined });

@@ -783,3 +783,19 @@
 .match-color-cancel { min-height:42px;width:100%;padding:8px;border:1px solid #d9c8e1;border-radius:6px;color:#76528e;background:#f5edf7;font:inherit;font-size:13px;font-weight:700;cursor:pointer; }
 @keyframes match-picker-in { from{opacity:0;transform:translateY(10px) scale(.97);}to{opacity:1;transform:none;} }
 @media(prefers-reduced-motion:reduce){.match-color-picker{animation:none}.match-color-choice{transition:none}}
+/* Lighting lab: isolated from the daylight worlds and public campaign. */
+.night-lab-entry { position:relative;z-index:1;display:grid;gap:4px;align-self:center;margin:3px 20px 16px;padding:10px 20px;min-height:48px;border:1px solid #d7b96d;border-radius:8px;background:linear-gradient(120deg,#242a48,#3a3555);color:#fff0c5;cursor:pointer;text-align:center;box-shadow:0 3px 0 #201b35;transition:transform 160ms ease,box-shadow 160ms ease; }
+.night-lab-entry strong { font-size:14px; }.night-lab-entry span { font-size:10px;color:#d8d0e3; }.night-lab-entry:hover { transform:translateY(-1px);box-shadow:0 4px 0 #201b35; }.night-lab-entry:focus-visible { outline:3px solid #ffe28a;outline-offset:3px; }
+.prototype-night { background:radial-gradient(ellipse at 45% 0%,#233c55,#131c30 62%,#0b1120); }
+.night-scene-heading { position:absolute;top:26px;left:50%;transform:translateX(-50%);display:grid;gap:2px;text-align:center;pointer-events:none;color:#fff0c5;text-shadow:0 2px 8px #080c1b; }
+.night-scene-heading>span { font-size:10px;text-transform:uppercase;letter-spacing:.22em;color:#bac9df; }.night-scene-heading>strong { font-size:28px;line-height:1.2; }.night-scene-heading>small { font-size:10px;color:#b7c9df; }
+.night-intro { padding:26px;box-sizing:border-box;color:#fff0cc;background:linear-gradient(145deg,#263b52,#24213e);border:1px solid #ddbc70;border-radius:12px;box-shadow:0 20px 80px #03061199;width:min(430px,calc(100% - 32px)); }
+.night-intro::backdrop { background:#050b1b99;backdrop-filter:blur(4px); }.night-intro>small { color:#cfb97e;font-size:10px;letter-spacing:.12em; }.night-intro h2 { margin:8px 0 14px;text-align:center;font-size:28px; }.night-intro p { font-size:13px;line-height:1.7;color:#e2dfeb; }.night-intro .dialog-actions { display:grid;gap:10px;margin-top:20px; }.night-intro .room-button.secondary { color:#513361;background:#fff3da; }
+.prototype-finish-note { margin:0;padding:14px 20px;border-radius:8px;background:#fff5df;color:#513361;text-align:center;font-size:13px; }
+@media(max-width:700px){.night-scene-heading { top:140px;width:90%; }.night-scene-heading>strong { font-size:23px; }.night-lab-entry { margin-inline:12px;padding:10px 12px; }}
+@media(prefers-reduced-motion:reduce){.night-lab-entry { transition:none; }}
+.night-intro .dialog-actions .room-button { min-height:46px;background:#e8c57b;color:#2e2640;border-color:#f9dc9a; }
+.night-intro .dialog-actions .room-button.secondary { background:#fff3da;color:#513361;border-color:#d7be88; }
+.night-intro .dialog-actions .room-button:focus-visible { outline:3px solid #fff3b2;outline-offset:3px; }
+.night-lab-entry { box-sizing:border-box;max-width:calc(100% - 40px);flex-shrink:0; }
+@media(max-width:700px){.night-lab-entry { max-width:calc(100% - 24px); }}

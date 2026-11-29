@@ -4,7 +4,9 @@ A mobile-first 3D screw puzzle built with React, Three.js, React Three Fiber and
 
 ## Run and validate
 
-Current release **0.1.55** upgrades and rebrands [Route 67 Gas Stop](docs/route67-visual-upgrade.md), with richer materials, balanced daylight, cached shadows and four small ambient effects. Its 216-screw Hard puzzle and stable `desert` identity remain unchanged. Result-screen secondary buttons now have opaque cream backgrounds and readable plum text. Frontend-only; room protocol stays **40**, with no new environment variables or database/Render changes. Production build/lint remain skipped.
+Current release **0.1.56** adds the separate [Night Shift lighting prototype](docs/night-shift-prototype.md): Start → Hard → Try Night Shift. Its 24-screw solo test has 199,016 scenery triangles, moon fill and one warm shadowed worklamp. Low retains essential shadows at a lower resolution. No prototype cloud saves, campaign completion, public times or co-op. Future new levels now target about **200k scenery triangles**, pending owner feedback. Frontend-only; protocol **40**, with no new environment variables or database/Render changes. Production build/lint remain skipped.
+
+Release **0.1.55** upgrades and rebrands [Route 67 Gas Stop](docs/route67-visual-upgrade.md), with richer materials, balanced daylight, cached shadows and four small ambient effects. Its 216-screw Hard puzzle and stable `desert` identity remain unchanged. Result-screen secondary buttons now have opaque cream backgrounds and readable plum text.
 
 Release **0.1.54** balances daylight between Low and High and fixes excessive brightness after a Low → High material switch. [Lakeside Camp's visual upgrade](docs/campsite-visual-upgrade.md) adds richer surfaces, smoother tree canopies, cached shadows and four small ambient effects while retaining its 240 screws and Hard layout.
 

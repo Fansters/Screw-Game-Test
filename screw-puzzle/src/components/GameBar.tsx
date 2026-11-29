@@ -58,7 +58,7 @@ export default function GameBar({ level, progress, timer, lifelines, canBoost, o
       </div>
     </section>
     <div className="navbar-level">
-      <span className={`level-indicator-hud level-${identity?.difficulty}`} aria-label={`Current ${identity?.difficulty} level ${number}: ${title}`}><strong>Level {number}</strong><span className="level-difficulty">{identity?.difficulty}</span></span>
+      <span className={`level-indicator-hud level-${identity?.difficulty}`} aria-label={level==='nightshift'?'Night Shift solo prototype':`Current ${identity?.difficulty} level ${number}: ${title}`}><strong>{level==='nightshift'?'Night Shift':`Level ${number}`}</strong><span className="level-difficulty">{level==='nightshift'?'Prototype':identity?.difficulty}</span></span>
     </div>
     <div className="navbar-time">
       {timer}

@@ -16,7 +16,7 @@ import {useAccountCard} from "./components/accountContext";
 import {useCloudProgress} from "./components/cloudContext";
 import GuestProgressNotice from "./components/GuestProgressNotice";
 import type {CloudSession} from "./game/cloudSession";
-import { CAMPAIGN_LEVELS } from "./game/campaign";
+import { levelIdentity } from "./game/campaign";
 import type { LevelId } from "./game/types";
 import { soloRoute, soloRouteUrl } from "./game/soloRoute";
 import { GAME_VERSION } from "./game/version";
@@ -48,13 +48,13 @@ export default function App() {
   function cancelLoading() { requestRef.current++; route(null); setPending(null); setLevelsOpen(true); }
   async function selectLevel(level: LevelId, userAction = true) {
     if(account.restoring)return;
-    if(!account.playerId&&!guestWarned.current){setGuestLevel(level);setLevelsOpen(false);return;}
+    if(level!=='nightshift'&&!account.playerId&&!guestWarned.current){setGuestLevel(level);setLevelsOpen(false);return;}
     const owner=account.playerId;
     const request = ++requestRef.current;
     route(level); setLevelsOpen(false); setPending({ level }); if (userAction) enable();
     let lease: LevelLease | undefined;
     try {
-      const progress=owner?await cloud.begin(level):undefined;
+      const progress=owner&&level!=='nightshift'?await cloud.begin(level):undefined;
       // Paint the loader before synchronous geometry/puzzle work begins.
       await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       if (request !== requestRef.current||accountRef.current!==owner) return;
@@ -86,6 +86,7 @@ export default function App() {
     if(account.restoring)return;
     const changed=previousAccount.current!==account.playerId;
     previousAccount.current=account.playerId;
+    if(session?.level==='nightshift')return;
     if(changed&&!session&&!pending)return;
     if(!changed&&(!session||(session.cloud?.playerId??null)===account.playerId))return;
     requestRef.current++;route(null);setPending(null);setSession(null);setLevelsOpen(true);
@@ -102,7 +103,7 @@ export default function App() {
     <GameControls home muted={muted} toggle={toggle} leaderboardLevel="cottage" showHomeActions={!pending && !levelsOpen}
       onMultiplayer={() => { route(null); setPending(null); setOnline(true); }} />
   </div>}
-    {pending && <LevelLoading key={pending.level} title={CAMPAIGN_LEVELS.find(item => item.id === pending.level)!.title}
+    {pending && <LevelLoading key={pending.level} title={levelIdentity(pending.level)?.title??'Loading world'}
       stage={pending.stage} error={pending.error} ready={pending.stage === "Ready"} onFinished={finishLoading}
       onCancel={session ? undefined : cancelLoading} />}
   </>;

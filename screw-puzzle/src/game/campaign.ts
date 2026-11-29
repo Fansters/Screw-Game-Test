@@ -26,6 +26,7 @@ const grouped = {
 };
 export const levelsForDifficulty = (difficulty: Difficulty) => grouped[difficulty];
 export function levelIdentity(id: LevelId) {
+  if(id==='nightshift')return {id,title:'Route 67: Night Shift',difficulty:'hard' as const,available:true,number:0};
   const level = CAMPAIGN_LEVELS.find(level => level.id === id);
   return level ? { ...level, number: levelsForDifficulty(level.difficulty).findIndex(world => world.id === id) + 1 } : null;
 }

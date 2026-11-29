@@ -3,6 +3,7 @@ import {westernArtGeometry} from "./westernArt.ts";
 import {campArtGeometry} from "./campArt.ts";
 import {desertArtGeometry,desertRenderPiece} from "./desertArt.ts";
 import {hasEnhancedScenery} from "./daylight.ts";
+import {nightArtGeometry,nightRenderPiece} from './nightShiftArt.ts';
 import { Object3D, Vector3 } from "three";
 import type { BufferGeometry } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -17,13 +18,14 @@ function buildBatches(level: LevelId) {
   const groups = new Map<string, { part: PartId; color: string; smooth: boolean; shadowCaster: boolean; pieces: BufferGeometry[] }>();
   const transform = new Object3D();
   const dimensionsVector = new Vector3();
-  const detailed = hasEnhancedScenery(level);
-  const routeCenterX=level==='desert'?LEVEL_MODELS.desert.pivots['desert-route-sign']![0]:0;
+  const detailed = hasEnhancedScenery(level)||level==='nightshift';
+  const routeCenterX=level==='desert'?LEVEL_MODELS.desert.pivots['desert-route-sign']![0]:level==='nightshift'?LEVEL_MODELS.nightshift.pivots['night-route-sign']![0]:0;
   const contactPaint = detailed ? sakuraContactPainter(LEVEL_MODELS[level].pieces) : undefined;
   for (const piece of LEVEL_MODELS[level].pieces) {
     if(level==='desert'&&!desertRenderPiece(piece,routeCenterX))continue;
+    if(level==='nightshift'&&!nightRenderPiece(piece,routeCenterX))continue;
     const original = geometryFor(piece);
-    const art = level === "sakura" ? sakuraArtGeometry(piece, original) : level === "western" ? westernArtGeometry(piece, original) : level === "campsite" ? campArtGeometry(piece, original) : level === "desert" ? desertArtGeometry(piece,original,routeCenterX) : undefined;
+    const art = level === "sakura" ? sakuraArtGeometry(piece, original) : level === "western" ? westernArtGeometry(piece, original) : level === "campsite" ? campArtGeometry(piece, original) : level === "desert" ? desertArtGeometry(piece,original,routeCenterX) : level==='nightshift'?nightArtGeometry(piece,original,routeCenterX):undefined;
     const source = art ?? original;
     const geometry = source.index ? source.toNonIndexed() : source.clone();
     art?.dispose();
@@ -34,12 +36,12 @@ function buildBatches(level: LevelId) {
     geometry.applyMatrix4(transform.matrix);
     // Branding glyphs use a different rendered numeral over the unchanged
     // mechanical badge. Avoid baking contact from the old numeral onto it.
-    if(level!=='desert'||piece.part!=='desert-route-sign')contactPaint?.(piece,geometry);
+    if(piece.part!=='desert-route-sign'&&piece.part!=='night-route-sign')contactPaint?.(piece,geometry);
     const smooth = geometry.hasAttribute("color");
     const key = `${piece.part}:${piece.color}:${smooth}`;
     if (!groups.has(key)) groups.set(key, { part: piece.part, color: piece.color, smooth, shadowCaster: false, pieces: [] });
     const group=groups.get(key)!;
-    if(detailed) { geometry.computeBoundingBox(); const dimensions=geometry.boundingBox!.getSize(dimensionsVector).toArray().sort((a,b)=>b-a); group.shadowCaster ||= dimensions[0]*dimensions[1]>.09 && dimensions[2]>.025; }
+    if(detailed&&piece.part!=='night-work-lamp') { geometry.computeBoundingBox(); const dimensions=geometry.boundingBox!.getSize(dimensionsVector).toArray().sort((a,b)=>b-a); group.shadowCaster ||= dimensions[0]*dimensions[1]>.09 && dimensions[2]>.025; }
     group.pieces.push(geometry);
   }
   return [...groups.values()].map((group) => {
