@@ -14,9 +14,13 @@ import { createScrewGestures } from "../scene/screwGestures";
 import { isScrewAccessible } from "../game/rules";
 import SceneryLighting from "./SceneryLighting";
 import NightShiftLighting from './NightShiftLighting';
+import NightSky from './NightSky';
 import House from "./House";
 import CampsiteAmbience from "./CampsiteAmbience";
 import GasStopAmbience from "./GasStopAmbience";
+import CarnivalAmbience from './CarnivalAmbience';
+import OasisAmbience from './OasisAmbience';
+import AutumnAmbience from './AutumnAmbience';
 import {hasEnhancedScenery} from "../scene/daylight";
 import ScrewField from "./ScrewField";
 import FloatingTitle from "./FloatingTitle";
@@ -275,9 +279,12 @@ function SceneContents({ level = "cottage", resetCameraSequence, logical, fallin
     <House key={`house-${round}`} level={level} removedParts={logical.removedParts} fallingParts={fallingParts}
       outlinedPart={outlinedPart} fadedPart={fadedPart} readPhysics={() => physicsFrame.current} looseNow={looseNow}
       onFallFinished={(part) => onFallFinished(part, round)} />
-    <ScrewField key={`screws-${round}`} game={logical} wiggleRef={wiggle} />
+    <ScrewField key={`screws-${round}`} game={logical} wiggleRef={wiggle} night={level==='nightshift'} />
     {level === "campsite" && <CampsiteAmbience removedParts={logical.removedParts} />}
     {level === "desert" && <GasStopAmbience removedParts={logical.removedParts} />}
+    {level === "carnival" && <CarnivalAmbience removedParts={logical.removedParts} />}
+    {level === 'oasis' && <OasisAmbience removedParts={logical.removedParts}/>}
+    {level === 'autumn' && <AutumnAmbience removedParts={logical.removedParts}/>}
     {pingScrew && <PingMarker key={pingSequence} screw={pingScrew} />}
     <CameraRig level={level} view={view} round={round} playable={orbitable ?? playable} onArrive={onCameraArrive}
       hintFlight={hintFlight?.screw === hint ? hintFlight : undefined} resetCameraSequence={resetCameraSequence} />
@@ -294,7 +301,8 @@ export default function GameScene(props: GameSceneProps) {
   const activePreview = props.playable && preview?.round === props.round && !props.logical.removedParts.includes(preview.part) ? preview : null;
   const remaining = activePreview ? props.logical.screws.filter((screw) => screw.attachedTo === activePreview.part && !screw.removed).length : 0;
   return <section className={`scene${props.level === "space" ? " space-scene" : ""}`} aria-label={`3D puzzle: ${levelIdentity(props.level ?? "cottage")?.title ?? "Screw it!"}`}>
-    <Canvas shadows={graphics.shadows && (hasEnhancedScenery(props.level)||props.level==='nightshift') ? "percentage" : false} dpr={graphics.dpr} camera={{ position: TITLE_CAMERA, fov: 42, near: 0.1, far: 65 }}>
+    {props.level==='nightshift'&&<NightSky/>}
+    <Canvas style={props.level==='nightshift'?{zIndex:1}:undefined} shadows={graphics.shadows && (hasEnhancedScenery(props.level)||props.level==='nightshift') ? "percentage" : false} dpr={graphics.dpr} camera={{ position: TITLE_CAMERA, fov: 42, near: 0.1, far: 65 }}>
       <Suspense fallback={null}><SceneContents {...props} outlinedPart={activePreview?.part} onPreview={setPreview} hintMarkerRef={hintMarkerRef} /></Suspense>
     </Canvas>
     {props.level==='nightshift'&&<div className="night-scene-heading"><span>Route 67</span><strong>Night Shift</strong><small>24-screw lighting prototype</small></div>}

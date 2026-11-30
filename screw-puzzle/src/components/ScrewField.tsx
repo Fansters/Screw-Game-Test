@@ -15,9 +15,10 @@ const SPIN_SECONDS = SCREW_SPIN_MS / 1000;
 
 // All screws stay resident, including concealed ones. Three instanced draws replace
 // per-screw draws; instance IDs still identify each independently pickable head.
-export default function ScrewField({ game, wiggleRef }: {
+export default function ScrewField({ game, wiggleRef, night = false }: {
   game: GameState;
   wiggleRef: MutableRefObject<(id: string) => void>;
+  night?:boolean;
 }) {
   const head = useRef<InstancedMesh>(null);
   const recess = useRef<InstancedMesh>(null);
@@ -102,14 +103,14 @@ export default function ScrewField({ game, wiggleRef }: {
   const metadata = { screwIds: ids };
   return <group>
     <ScrewReadability game={game} head={head} />
-    <instancedMesh ref={head} args={[headGeometry, undefined, count]} userData={metadata} frustumCulled={false}>
-      <meshStandardMaterial metalness={0.1} roughness={0.35} />
+    <instancedMesh ref={head} args={[headGeometry, undefined, count]} userData={metadata} frustumCulled={false} receiveShadow={night}>
+      <meshStandardMaterial metalness={night?0:0.1} roughness={night?.85:.35} />
     </instancedMesh>
-    <instancedMesh ref={recess} args={[recessGeometry, undefined, count]} userData={metadata} frustumCulled={false}>
+    <instancedMesh ref={recess} args={[recessGeometry, undefined, count]} userData={metadata} frustumCulled={false} receiveShadow={night}>
       <meshStandardMaterial roughness={0.8} />
     </instancedMesh>
-    <instancedMesh ref={shaft} args={[shaftGeometry, undefined, count]} userData={{ pickBlocker: true }} frustumCulled={false}>
-      <meshStandardMaterial metalness={0.15} roughness={0.35} />
+    <instancedMesh ref={shaft} args={[shaftGeometry, undefined, count]} userData={{ pickBlocker: true }} frustumCulled={false} receiveShadow={night}>
+      <meshStandardMaterial metalness={night?0:.15} roughness={night?.8:.35} />
     </instancedMesh>
   </group>;
 }

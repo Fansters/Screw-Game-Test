@@ -29,7 +29,7 @@ test('prototype route is explicit and excluded from campaign, co-op validation a
   assert.equal(isCasualFinish({runId:'00000000-0000-4000-8000-000000000001',boardId:'nightshift:layout-1:casual-1',level:'nightshift',elapsedMs:10000,extraBoxUses:0,findMatchUses:0,resumed:false,screwCount:24}),false);
 });
 
-test('both quality levels retain essential shadows with a bounded single-lamp map budget',()=>{
+test('both quality levels retain the primary essential shadow map within its budget',()=>{
   for(const mobile of[false,true]){const low=nightShadowProfile('low',mobile),high=nightShadowProfile('high',mobile);
     assert.equal(low.shadows,true);assert.equal(high.shadows,true);assert.equal(low.shadowMapSize,512);assert.equal(high.shadowMapSize,1024);assert.equal(low.environment,false);assert.equal(high.environment,false);}
 });

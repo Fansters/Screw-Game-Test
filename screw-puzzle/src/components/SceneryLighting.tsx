@@ -47,7 +47,7 @@ export default function SceneryLighting({revision,readPhysics,level="sakura"}:{r
    shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8}
    shadow-camera-near={.5} shadow-camera-far={35}/>
   <directionalLight position={[7,5,-5]} color="#dbe9ff" intensity={light.fill}/>
-  <mesh visible={graphics.shadows} rotation={[-Math.PI/2,0,0]} position={[0,level==='campsite'?-1.22:level==='desert'?-1.09:-.91,0]} receiveShadow={graphics.shadows} raycast={()=>{}} name={`${level}-shadow-catcher`}>
+  <mesh visible={graphics.shadows} rotation={[-Math.PI/2,0,0]} position={[0,level==='autumn'?-.94:level==='oasis'?-.78:level==='campsite'?-1.22:level==='desert'?-1.09:-.91,0]} receiveShadow={graphics.shadows} raycast={()=>{}} name={`${level}-shadow-catcher`}>
    <planeGeometry args={[24,24]}/><shadowMaterial transparent opacity={.15} depthWrite={false}/>
   </mesh>
  </>;

@@ -1,4 +1,4 @@
-# Graphics quality — 0.1.54
+# Graphics quality — 0.1.59
 
 Settings on the home screen and in-game menu offer Low and High using native radio controls. High is the default. The selection applies immediately to the current renderer without restarting the puzzle. The selector supports keyboard navigation, visible focus, large phone labels and reduced-motion preferences.
 
@@ -8,14 +8,21 @@ Settings on the home screen and in-game menu offer Low and High using native rad
 | --- | --- | --- |
 | 3D pixel ratio | .85 | Native ratio clamped to 1–1.25 phone/coarse or 1–1.5 desktop |
 | Detailed materials | Colour maps, emissive cues and vertex contact shading; no optional bump/reflection work | Existing full recipes |
-| Sakura/Western/Campsite/Route 67 shadows | Disabled | Cached filtered sun shadows |
+| Sakura/Western/Campsite/Route 67/Carnival/Oasis/Autumn shadows | Disabled | Cached filtered sun shadows |
+| Night Shift essential shadows | Primary 512² + four street 256² + four local 128² maps | Primary 1024² + four street 512² + four local 256² maps |
 | Studio environment | Disabled and released; compensated diffuse fill | Subdued generated PMREM environment (.12) |
 | Campsite sparks | 4 | 10 |
 | Poof puffs | 4 | 8 |
 
-Other worlds retain their existing material/lighting style; every level benefits from the lower 3D render resolution. HTML controls/text and static gallery photographs retain their normal resolution. Actual frame-rate improvement varies by hardware and bottleneck; draw counts and buffer dimensions are not FPS measurements. Campsite now also has reduced-count ripples, reeds and butterflies; see its [visual upgrade](campsite-visual-upgrade.md). The three detailed worlds use matched daylight fill across presets rather than changing overall exposure.
+Other worlds retain their existing material/lighting style; every level benefits from the lower 3D render resolution. HTML controls/text, the static Night sky and gallery photographs retain their normal resolution. Actual frame-rate improvement varies by hardware and bottleneck; draw counts and buffer dimensions are not FPS measurements. Campsite also has reduced-count ripples, reeds and butterflies; see its [visual upgrade](campsite-visual-upgrade.md). The seven detailed daytime worlds use matched daylight fill across presets rather than changing overall exposure.
 
 Release 0.1.55 adds [Route 67](route67-visual-upgrade.md) to the same enhanced pipeline, making four detailed worlds. Its dust/petal counts reduce on Low; beacon/motel cues remain steady with reduced motion. Unused map slots remain explicit null during all preset transitions.
+
+Release 0.1.57 adds [Carnival](carnival-visual-upgrade.md) as the fifth detailed daytime world. Low reduces steam 6→2, bubbles 5→2 and ribbons 3→1. Reduced motion keeps bulbs steady, ribbons still and particles hidden. Night Shift uses its own near-silhouette fill and neutral worklamp, with matte shadow-receiving screws, on both presets.
+
+Release 0.1.58 adds [Oasis](oasis-visual-upgrade.md) as the sixth detailed daytime world: mist 8→3, ripples 3→1 and fringes 3→1 on Low. Night Shift now has five fixed shadowed spots with the same illumination/blocking policy on both presets, and static moon/stars that require no additional light or frame updates.
+
+Release 0.1.59 adds [Autumn](autumn-visual-upgrade.md), the first Medium upgrade. Low reduces falling leaves 9→3 and straw motes 6→2. Night Shift replaces its 3D sky with a static SVG/CSS backdrop and adds four street lights. Nine fixed sources retain identical light power, falloff and shadow policy on Low/High, with a combined map budget of 589,824 / 2,359,296 pixels. Cached shadows refresh for scene changes rather than every static frame.
 
 ## Persistence and gameplay invariants
 
@@ -27,7 +34,7 @@ The preference changes presentation only. It is not added to cloud checkpoints, 
 
 SceneryLighting releases the PMREM environment and the sun's shadow targets when switching to Low, then recreates them on High. Existing small material maps remain cached for subsequent toggles and release with the level. Normal scene cleanup restores previous renderer/scene settings. Particles keep their existing owners, timings and lifecycle; only the draw count changes.
 
-The central policy accepts an essential-shadow requirement so future light-based puzzles can retain lower-resolution shadow occlusion even on Low. No current world requires that flag and no night gameplay is implemented. A future night world must consistently propagate its lighting requirements to renderer, lights and receiving/casting surfaces rather than treating its shadows as decorative.
+The central policy accepts an essential-shadow requirement. The separate Night Shift prototype requires this flag: both presets retain all nine fixed sources' real occlusion, with smaller maps on Low. Its lighting requirements propagate to renderer, lights and receiving/casting surfaces rather than treating these shadows as decorative. Night uses no studio environment.
 
 ## Checks and rollout
 

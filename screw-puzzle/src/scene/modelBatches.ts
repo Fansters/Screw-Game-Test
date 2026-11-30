@@ -4,6 +4,10 @@ import {campArtGeometry} from "./campArt.ts";
 import {desertArtGeometry,desertRenderPiece} from "./desertArt.ts";
 import {hasEnhancedScenery} from "./daylight.ts";
 import {nightArtGeometry,nightRenderPiece} from './nightShiftArt.ts';
+import {carnivalArtGeometry} from './carnivalArt.ts';
+import {oasisArtGeometry,oasisSmallDetails} from './oasisArt.ts';
+import {autumnArtGeometry} from './autumnArt.ts';
+import {levelData} from '../game/levelData.ts';
 import { Object3D, Vector3 } from "three";
 import type { BufferGeometry } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -21,11 +25,13 @@ function buildBatches(level: LevelId) {
   const detailed = hasEnhancedScenery(level)||level==='nightshift';
   const routeCenterX=level==='desert'?LEVEL_MODELS.desert.pivots['desert-route-sign']![0]:level==='nightshift'?LEVEL_MODELS.nightshift.pivots['night-route-sign']![0]:0;
   const contactPaint = detailed ? sakuraContactPainter(LEVEL_MODELS[level].pieces) : undefined;
-  for (const piece of LEVEL_MODELS[level].pieces) {
+  const pieces=LEVEL_MODELS[level].pieces;
+  const renderPieces=level==='oasis'?[...pieces,...oasisSmallDetails(pieces,levelData(level).template)]:pieces;
+  for (const piece of renderPieces) {
     if(level==='desert'&&!desertRenderPiece(piece,routeCenterX))continue;
     if(level==='nightshift'&&!nightRenderPiece(piece,routeCenterX))continue;
     const original = geometryFor(piece);
-    const art = level === "sakura" ? sakuraArtGeometry(piece, original) : level === "western" ? westernArtGeometry(piece, original) : level === "campsite" ? campArtGeometry(piece, original) : level === "desert" ? desertArtGeometry(piece,original,routeCenterX) : level==='nightshift'?nightArtGeometry(piece,original,routeCenterX):undefined;
+    const art = level === "sakura" ? sakuraArtGeometry(piece, original) : level === "western" ? westernArtGeometry(piece, original) : level === "campsite" ? campArtGeometry(piece, original) : level === "desert" ? desertArtGeometry(piece,original,routeCenterX) : level==='nightshift'?nightArtGeometry(piece,original,routeCenterX):level==='carnival'?carnivalArtGeometry(piece,original):level==='oasis'?oasisArtGeometry(piece,original):level==='autumn'?autumnArtGeometry(piece,original):undefined;
     const source = art ?? original;
     const geometry = source.index ? source.toNonIndexed() : source.clone();
     art?.dispose();

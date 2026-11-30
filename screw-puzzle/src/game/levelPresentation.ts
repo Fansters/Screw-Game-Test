@@ -9,12 +9,12 @@ export const LEVEL_PRESENTATION = {
   campsite: { screws: 240, preview: "/images/levels/campsite.jpg", tag: "Lakeside escape", description: "Explore the tent, camper and little surprises along the shore.", accent: "#c2dca3" },
   desert: { screws: 216, preview: "/images/levels/desert.jpg", tag: "Take Route 67", description: "A colourful roadside stop with a garage, pumps and desert secrets.", accent: "#edb696" },
   construction: { screws: 204, preview: "/images/levels/construction.webp", tag: "Work in progress", description: "Take apart the crane, bulldozer and a building full of layers.", accent: "#efcf8e" },
-  carnival: { screws: 240, preview: "/images/home/carnival.webp", tag: "Big wheel, big fun", description: "Colourful stalls, a carousel and a towering panorama wheel.", accent: "#e6b5cf" },
+  carnival: { screws: 240, preview: "/images/levels/carnival.jpg", tag: "Big wheel, big fun", description: "Colourful stalls, a carousel and a towering panorama wheel.", accent: "#e6b5cf" },
   zoo: { screws: 231, preview: "/images/levels/zoo.webp", tag: "Wild discoveries", description: "Animal habitats, a waterfall and a lookout packed with surprises.", accent: "#a7cebb" },
   castle: { screws: 225, preview: "/images/levels/castle.webp", tag: "A royal adventure", description: "A grand castle, hidden chambers and a lively medieval courtyard.", accent: "#dfb067" },
   arctic: { screws: 150, preview: "/images/levels/arctic.webp", tag: "A frosty expedition", description: "Penguins, seals and a red research hut above sparkling icy caves.", accent: "#8dd7ed" },
   jungle: { screws: 144, preview: "/images/levels/jungle.jpg", tag: "A lush first discovery", description: "A sun temple, treetop bridge and sparkling waterfalls in a jungle full of life.", accent: "#b5d868" },
-  oasis: { screws: 198, preview: "/images/levels/oasis.webp", tag: "Secrets in the sand", description: "A temple arch, camel caravan and hidden oasis full of layered discoveries.", accent: "#efbf72" },
+  oasis: { screws: 198, preview: "/images/levels/oasis.jpg", tag: "Secrets in the sand", description: "A temple arch, camel caravan and hidden oasis full of layered discoveries.", accent: "#efbf72" },
 } satisfies Partial<Record<LevelId, { screws: number; preview: string; tag: string; description: string; accent: string }>>;
 
 export function savedScrewCount(moves: readonly string[]) {

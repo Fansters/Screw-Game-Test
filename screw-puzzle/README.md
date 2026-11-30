@@ -4,7 +4,13 @@ A mobile-first 3D screw puzzle built with React, Three.js, React Three Fiber and
 
 ## Run and validate
 
-Current release **0.1.56** adds the separate [Night Shift lighting prototype](docs/night-shift-prototype.md): Start → Hard → Try Night Shift. Its 24-screw solo test has 199,016 scenery triangles, moon fill and one warm shadowed worklamp. Low retains essential shadows at a lower resolution. No prototype cloud saves, campaign completion, public times or co-op. Future new levels now target about **200k scenery triangles**, pending owner feedback. Frontend-only; protocol **40**, with no new environment variables or database/Render changes. Production build/lint remain skipped.
+Current release **0.1.59** upgrades [Autumn Countryside](docs/autumn-visual-upgrade.md), the first Medium world to gain richer materials, economical rounded forms, cached shadows and gentle ambient motion at **208,576 scenery triangles**. Its 180-screw puzzle is unchanged. [Night Shift](docs/night-shift-prototype.md) now has a static illustrated moon/star background and four recognisable street lamps with stronger, neutral light pools. Frontend-only; protocol **40**, with no new environment variables or database/Render changes. Production build/lint remain skipped.
+
+Release **0.1.58** adds local Night Shift lights and [Egyptian Oasis's visual upgrade](docs/oasis-visual-upgrade.md): richer materials, gravel/grass details, cached shadows and four ambient effects at **170,248 scenery triangles**, retaining its 198 screws. The realistic 3D sky from that release is replaced by the illustrated background in 0.1.59.
+
+Release **0.1.57** darkens Night Shift with a neutral worklamp and matte shadow-receiving screws. [Carnival's visual upgrade](docs/carnival-visual-upgrade.md) adds richer materials, smoother forms, cached shadows and four ambient effects at **197,448 scenery triangles**, retaining its 240 screws.
+
+Release **0.1.56** adds the separate Night Shift lighting prototype: Start → Hard → Try Night Shift. Its 24-screw solo test has 199,016 scenery triangles. Low retains essential shadows at a lower resolution. No prototype cloud saves, campaign completion, public times or co-op. Future new levels target about **200k scenery triangles**, pending owner feedback.
 
 Release **0.1.55** upgrades and rebrands [Route 67 Gas Stop](docs/route67-visual-upgrade.md), with richer materials, balanced daylight, cached shadows and four small ambient effects. Its 216-screw Hard puzzle and stable `desert` identity remain unchanged. Result-screen secondary buttons now have opaque cream backgrounds and readable plum text.
 
