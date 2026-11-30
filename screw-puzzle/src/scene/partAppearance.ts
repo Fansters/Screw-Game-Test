@@ -15,7 +15,9 @@ export function showPartAppearance(part: Object3D, faded: boolean, outlined: boo
   part.traverse((object) => {
     if (!(object instanceof Mesh)) return;
     if (faded) {
-      const castShadow=object.castShadow;object.castShadow=false;
+      // A peek changes the visible surface only. Three's depth shadow material
+      // retains the solid silhouette even while this colour material is faded.
+      const castShadow=object.castShadow;
       // A quality change may update this mesh while its peek is active.
       // Restore its current configured policy, rather than a stale shadow flag.
       restore.push(()=>{object.castShadow=typeof object.userData.sceneryCastShadow==='boolean'?object.userData.sceneryCastShadow:castShadow;});

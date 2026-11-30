@@ -4,7 +4,13 @@ A mobile-first 3D screw puzzle built with React, Three.js, React Three Fiber and
 
 ## Run and validate
 
-Current release **0.1.59** upgrades [Autumn Countryside](docs/autumn-visual-upgrade.md), the first Medium world to gain richer materials, economical rounded forms, cached shadows and gentle ambient motion at **208,576 scenery triangles**. Its 180-screw puzzle is unchanged. [Night Shift](docs/night-shift-prototype.md) now has a static illustrated moon/star background and four recognisable street lamps with stronger, neutral light pools. Frontend-only; protocol **40**, with no new environment variables or database/Render changes. Production build/lint remain skipped.
+Current release **0.1.62** simplifies [Night Shift](docs/night-shift-prototype.md) to four fixed floodlights with ten-percent-lower per-lamp power and about 58% fewer shadow pixels. Its darker 360-degree sky uses a renderer-managed panorama rather than a camera-follow group. [Royal Castle Courtyard](docs/castle-visual-upgrade.md) gains richer surfaces, balanced daylight, cached shadows and small ambient effects at **183,752 scenery triangles**, retaining 225 screws. Frontend-only; protocol **40**, no environment, database or Render changes.
+
+Release **0.1.61** upgrades [Zoo Adventure Park](docs/zoo-visual-upgrade.md) at **195,760 scenery triangles**, retaining all 231 fixings. [Night Shift](docs/night-shift-prototype.md) gains warmer sign spill, a red beacon wash, stronger dark fill, depth-tested emitter halos and a camera-centred 360-degree illustrated sky. Removable canopy fixtures lose their pooled light as they disappear. Frontend-only; protocol **40**, no new environment variables, database or Render changes.
+
+Release **0.1.60** upgrades [Construction Crew](docs/construction-visual-upgrade.md) with richer materials, padded forms, cached shadows and subtle ambient motion at **206,740 scenery triangles**, retaining its 204 screws. [Night Shift](docs/night-shift-prototype.md) fixes lamp covers and gently lifts unlit visibility. Peeking preserves solid shadows across all detailed worlds. Frontend-only; protocol **40**, with no new environment variables or database/Render changes. Production build/lint remain skipped.
+
+Release **0.1.59** upgrades [Autumn Countryside](docs/autumn-visual-upgrade.md) at **208,576 scenery triangles**, retaining its 180 screws, and gives Night Shift a static illustrated sky and four stronger street lamps.
 
 Release **0.1.58** adds local Night Shift lights and [Egyptian Oasis's visual upgrade](docs/oasis-visual-upgrade.md): richer materials, gravel/grass details, cached shadows and four ambient effects at **170,248 scenery triangles**, retaining its 198 screws. The realistic 3D sky from that release is replaced by the illustrated background in 0.1.59.
 

@@ -12,7 +12,7 @@ import {geometryFor} from '../src/scene/geometry.ts';
 import {modelBatches} from '../src/scene/modelBatches.ts';
 import {nightSurface} from '../src/scene/nightShiftArt.ts';
 import {desertSurface} from '../src/scene/desertArt.ts';
-import {nightShadowProfile,NIGHT_LAMP_POSITION} from '../src/scene/nightShiftConfig.ts';
+import {nightShadowProfile,NIGHT_FLOODLIGHTS} from '../src/scene/nightShiftConfig.ts';
 import {SCREW_RENDER_SCALE} from '../src/game/screwScale.ts';
 import {SCREW_HEAD_FACE_Z} from '../src/scene/screwDimensions.ts';
 import {isScrewAccessible,removeScrew} from '../src/game/rules.ts';
@@ -29,9 +29,9 @@ test('prototype route is explicit and excluded from campaign, co-op validation a
   assert.equal(isCasualFinish({runId:'00000000-0000-4000-8000-000000000001',boardId:'nightshift:layout-1:casual-1',level:'nightshift',elapsedMs:10000,extraBoxUses:0,findMatchUses:0,resumed:false,screwCount:24}),false);
 });
 
-test('both quality levels retain the primary essential shadow map within its budget',()=>{
+test('both quality levels retain the four essential shadow maps within their budget',()=>{
   for(const mobile of[false,true]){const low=nightShadowProfile('low',mobile),high=nightShadowProfile('high',mobile);
-    assert.equal(low.shadows,true);assert.equal(high.shadows,true);assert.equal(low.shadowMapSize,512);assert.equal(high.shadowMapSize,1024);assert.equal(low.environment,false);assert.equal(high.environment,false);}
+    assert.equal(low.shadows,true);assert.equal(high.shadows,true);assert.equal(low.shadowMapSize,256);assert.equal(high.shadowMapSize,512);assert.equal(low.environment,false);assert.equal(high.environment,false);}
 });
 
 test('Night Shift has 24 clearable fixes, winning colour routes and under 200k render triangles without enclosing heads',async()=>{
@@ -49,7 +49,7 @@ test('Night Shift has 24 clearable fixes, winning colour routes and under 200k r
     for(const b of batches){assert.ok(Array.from(b.geometry.attributes.uv.array).every(Number.isFinite));assert.ok(Array.from(b.geometry.attributes.normal.array).every(Number.isFinite));if(b.part==='night-work-lamp')assert.equal(b.shadowCaster,false);}
     for(const s of template){const n=new Vector3(...s.normal),face=new Vector3(...s.position).addScaledVector(n,SCREW_RENDER_SCALE*SCREW_HEAD_FACE_Z);ray.set(face,n);if(!ray.intersectObjects(sources.filter(x=>x.part===s.attachedTo).map(x=>x.mesh),false).length)assert.equal(ray.intersectObjects(rendered.filter(x=>x.part===s.attachedTo).map(x=>x.mesh),false).length,0,s.id);}
     // The lamp-to-floor ray hits a real column, rather than an invented blocker.
-    ray.far=12;const light=new Vector3(...NIGHT_LAMP_POSITION),column=new Vector3(3.48,1.42,.70);ray.set(light,column.clone().sub(light).normalize());assert.ok(ray.intersectObjects(rendered.filter(x=>x.part==='night-column-3.48').map(x=>x.mesh),false).length);
+    ray.far=12;const light=new Vector3(...NIGHT_FLOODLIGHTS[1].position),column=new Vector3(3.48,1.42,.70);ray.set(light,column.clone().sub(light).normalize());assert.ok(ray.intersectObjects(rendered.filter(x=>x.part==='night-column-3.48').map(x=>x.mesh),false).length);
     material.dispose();for(const[g,data]of originals)assert.deepEqual(Array.from(g.attributes.position.array),data);assert.equal(JSON.stringify(template),snapshot);
     console.log({nightSceneryTriangles:triangles,screws:template.length,batches:batches.length});
   }finally{lease.release();}

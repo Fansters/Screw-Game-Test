@@ -1,23 +1,21 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {NIGHT_STARS} from '../src/scene/nightSky.ts';
-import {createStreetLampResources} from '../src/scene/nightStreetLamps.ts';
-import {NIGHT_LOCAL_LIGHTS,NIGHT_STREET_LAMPS,nightLocalShadowSize,nightStreetShadowSize,nightShadowProfile} from '../src/scene/nightShiftConfig.ts';
+import {NIGHT_SKY_STARS,NIGHT_MOON_DIRECTION,NIGHT_SKY_COLOURS} from '../src/scene/nightSky.ts';
+import {NIGHT_FLOODLIGHTS,nightShadowProfile} from '../src/scene/nightShiftConfig.ts';
 import {nightSurface} from '../src/scene/nightShiftArt.ts';
 import {registerModel,releaseModel} from '../src/scene/levelModels.ts';
 import {Color} from 'three';
 
-test('sky decoration stays sharp and visible in screen space without 3D light resources',()=>{
-  assert.equal(NIGHT_STARS.length,76);
-  for(const star of NIGHT_STARS){assert.ok(star.x>0&&star.x<100&&star.y>0&&star.y<100);assert.ok(star.size>=1.5&&star.opacity>=.48&&star.opacity<1);}
+test('panorama directions cover a full sphere and the dark gradient stays below the former sky',()=>{
+  assert.ok(NIGHT_SKY_STARS.length>890&&NIGHT_SKY_STARS.length<=900);
+  for(const star of NIGHT_SKY_STARS){assert.ok(Math.abs(star.length()-1)<1e-8);assert.ok(star.distanceTo(NIGHT_MOON_DIRECTION)>.095);}
+  for(const axis of ['x','y','z'] as const){assert.ok(NIGHT_SKY_STARS.some(s=>s[axis]>.9));assert.ok(NIGHT_SKY_STARS.some(s=>s[axis]<-.9));}
+  assert.ok(new Color(NIGHT_SKY_COLOURS.horizon).getHSL({h:0,s:0,l:0}).l<new Color('#25394c').getHSL({h:0,s:0,l:0}).l);
 });
-test('four corner lamps have bounded real shadow maps and emit from below their lenses',()=>{
-  assert.equal(NIGHT_STREET_LAMPS.length,4);assert.equal(NIGHT_LOCAL_LIGHTS.length,4);
-  for(const q of ['low','high'] as const){const primary=nightShadowProfile(q,false).shadowMapSize,local=nightLocalShadowSize(q),street=nightStreetShadowSize(q);assert.ok(primary**2+4*local**2+4*street**2<=2.25*1024**2);assert.ok(local<street&&street<primary);}
-  for(const lamp of NIGHT_STREET_LAMPS){assert.ok(lamp.intensity>=40&&lamp.intensity<=60);assert.ok(lamp.target[1]<lamp.position[1]);assert.ok(Math.abs(lamp.position[1]-(lamp.pole[1]+4.415))<.02);assert.ok(Math.abs(lamp.pole[0])>=4.6&&Math.abs(lamp.pole[2])>=4.6);}
-  const art=createStreetLampResources();art.body.computeBoundingBox();assert.ok(art.body.boundingBox.max.y>4.7);
-  for(const geometry of[art.body,art.reflector,art.lens])assert.ok(Array.from(geometry.attributes.position.array).every(Number.isFinite));
-  let disposed=0;for(const resource of [art.body,art.reflector,art.lens,art.metal,art.inside,art.glow])resource.addEventListener('dispose',()=>disposed++);art.dispose();assert.equal(disposed,6);
+test('four fixed side floods reduce power ten percent and retain bounded real shadows on both presets',()=>{
+  assert.equal(NIGHT_FLOODLIGHTS.length,4);
+  for(const quality of ['low','high'] as const){const profile=nightShadowProfile(quality,false);assert.ok(profile.shadows);assert.ok(4*profile.shadowMapSize**2<=1024**2);}
+  for(const lamp of NIGHT_FLOODLIGHTS){assert.equal(lamp.intensity,52*.9);assert.ok(lamp.target[1]<lamp.position[1]);assert.equal(lamp.position.filter(n=>Math.abs(n)===5.6).length,2);assert.ok(lamp.distance>8);}
 });
 test('emissive headlights do not make other gold paint glow through shared recipe caches',()=>{
   const lit=nightSurface('night-car-grille','#ffc546'),unlit=nightSurface('night-pump-0','#ffc546');

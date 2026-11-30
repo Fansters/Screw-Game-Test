@@ -1,4 +1,4 @@
-# Graphics quality — 0.1.59
+# Graphics quality — 0.1.62
 
 Settings on the home screen and in-game menu offer Low and High using native radio controls. High is the default. The selection applies immediately to the current renderer without restarting the puzzle. The selector supports keyboard navigation, visible focus, large phone labels and reduced-motion preferences.
 
@@ -8,13 +8,13 @@ Settings on the home screen and in-game menu offer Low and High using native rad
 | --- | --- | --- |
 | 3D pixel ratio | .85 | Native ratio clamped to 1–1.25 phone/coarse or 1–1.5 desktop |
 | Detailed materials | Colour maps, emissive cues and vertex contact shading; no optional bump/reflection work | Existing full recipes |
-| Sakura/Western/Campsite/Route 67/Carnival/Oasis/Autumn shadows | Disabled | Cached filtered sun shadows |
-| Night Shift essential shadows | Primary 512² + four street 256² + four local 128² maps | Primary 1024² + four street 512² + four local 256² maps |
+| Sakura/Western/Campsite/Route 67/Carnival/Oasis/Autumn/Construction/Zoo/Castle shadows | Disabled | Cached filtered sun shadows |
+| Night Shift essential shadows | Four 256² floodlight maps | Four 512² floodlight maps |
 | Studio environment | Disabled and released; compensated diffuse fill | Subdued generated PMREM environment (.12) |
 | Campsite sparks | 4 | 10 |
 | Poof puffs | 4 | 8 |
 
-Other worlds retain their existing material/lighting style; every level benefits from the lower 3D render resolution. HTML controls/text, the static Night sky and gallery photographs retain their normal resolution. Actual frame-rate improvement varies by hardware and bottleneck; draw counts and buffer dimensions are not FPS measurements. Campsite also has reduced-count ripples, reeds and butterflies; see its [visual upgrade](campsite-visual-upgrade.md). The seven detailed daytime worlds use matched daylight fill across presets rather than changing overall exposure.
+Other worlds retain their existing material/lighting style; every level benefits from the lower 3D render resolution. HTML controls/text, the illustrated Night sky and gallery photographs retain their normal resolution. Actual frame-rate improvement varies by hardware and bottleneck; draw counts and buffer dimensions are not FPS measurements. Campsite also has reduced-count ripples, reeds and butterflies; see its [visual upgrade](campsite-visual-upgrade.md). The ten detailed daytime worlds use matched daylight fill across presets rather than changing overall exposure.
 
 Release 0.1.55 adds [Route 67](route67-visual-upgrade.md) to the same enhanced pipeline, making four detailed worlds. Its dust/petal counts reduce on Low; beacon/motel cues remain steady with reduced motion. Unused map slots remain explicit null during all preset transitions.
 
@@ -23,6 +23,12 @@ Release 0.1.57 adds [Carnival](carnival-visual-upgrade.md) as the fifth detailed
 Release 0.1.58 adds [Oasis](oasis-visual-upgrade.md) as the sixth detailed daytime world: mist 8→3, ripples 3→1 and fringes 3→1 on Low. Night Shift now has five fixed shadowed spots with the same illumination/blocking policy on both presets, and static moon/stars that require no additional light or frame updates.
 
 Release 0.1.59 adds [Autumn](autumn-visual-upgrade.md), the first Medium upgrade. Low reduces falling leaves 9→3 and straw motes 6→2. Night Shift replaces its 3D sky with a static SVG/CSS backdrop and adds four street lights. Nine fixed sources retain identical light power, falloff and shadow policy on Low/High, with a combined map budget of 589,824 / 2,359,296 pixels. Cached shadows refresh for scene changes rather than every static frame.
+
+Release 0.1.60 adds [Construction Crew](construction-visual-upgrade.md): Low reduces dust 8→3, while beacon cues and the tiny tarp strap remain. Peeking now fades only the colour material and retains the original solid shadow silhouette, even during a later shadow rebuild. Peek transitions do not invalidate the shadow cache. Real removals, falling, poof and preset changes still update shadows. Night's unlit fill is slightly lifted on both presets; lamp power and map budgets stay unchanged.
+
+Release 0.1.61 adds [Zoo](zoo-visual-upgrade.md), the third Medium upgrade. Low reduces mist 8→3, ripples 3→1 and fringes 2→1. Night now uses eleven grouped shadowed spots, with 622,592 / 2,490,368 Low/High shadow pixels. All powers and source-retirement rules remain the same across presets. A camera-centred illustrated sky follows view rotation without illumination or autonomous drift. Two small depth-tested halo batches avoid a full-screen bloom pass.
+
+Release 0.1.62 upgrades [Royal Castle Courtyard](castle-visual-upgrade.md). Low reduces brazier embers 6→2 and fringes 2→1. Night Shift replaces eleven shadowed sources with four fixed side floods, each ten percent below the former street-lamp power. Shadow pixels fall by about 58%, to 262,144 / 1,048,576 Low/High. The darker panoramic sky is converted once to a bounded 512px cube, then rendered directly with the final camera orientation: no camera-follow update, sky meshes or autonomous drift.
 
 ## Persistence and gameplay invariants
 

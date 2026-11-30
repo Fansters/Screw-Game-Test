@@ -12,7 +12,7 @@ export default function HomeScene() {
   const quality = useGraphicsQuality();
   return <section className="scene home-scene" aria-label="Screw it! title">
     <div className="home-gallery" aria-hidden="true">
-      {["autumn", "carnival", "oasis"].map((name, index) => <picture key={name}>
+      {["autumn", "castle", "zoo"].map((name, index) => <picture key={name}>
         <source media="(max-aspect-ratio: 1/1)" srcSet={`/images/home/${name}-portrait.webp`} />
         <img src={`/images/home/${name}.webp`} alt="" fetchPriority={index === 0 ? "high" : "low"} decoding="async" />
       </picture>)}

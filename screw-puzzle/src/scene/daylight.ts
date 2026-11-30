@@ -1,9 +1,9 @@
 import type { GraphicsQuality } from '../game/graphicsQuality.ts';
 import type {LevelId} from '../game/types.ts';
 
-export type EnhancedLevel='sakura'|'western'|'campsite'|'desert'|'carnival'|'oasis'|'autumn';
+export type EnhancedLevel='sakura'|'western'|'campsite'|'desert'|'carnival'|'oasis'|'autumn'|'construction'|'zoo'|'castle';
 export function hasEnhancedScenery(level:LevelId|undefined):level is EnhancedLevel {
-  return level==='sakura'||level==='western'||level==='campsite'||level==='desert'||level==='carnival'||level==='oasis'||level==='autumn';
+  return level==='sakura'||level==='western'||level==='campsite'||level==='desert'||level==='carnival'||level==='oasis'||level==='autumn'||level==='construction'||level==='zoo'||level==='castle';
 }
 
 /** Match diffuse brightness across presets. The studio map supplies reflections,

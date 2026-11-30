@@ -40,6 +40,6 @@ test('Low material recipes preserve colour, opacity and emissive cues without mu
 
 test('ending a peek restores current quality shadow policy and the original material in both directions',()=>{
  const root=new Group(),geometry=new BoxGeometry(),material=new MeshStandardMaterial(),mesh=new Mesh(geometry,material);root.add(mesh);
- for(const[before,after]of[[true,false],[false,true]]){mesh.castShadow=before;mesh.userData.sceneryCastShadow=before;const restore=showPartAppearance(root,true,false);assert.equal(mesh.castShadow,false);const clone=mesh.material as MeshStandardMaterial;let disposed=0;clone.addEventListener('dispose',()=>disposed++);mesh.userData.sceneryCastShadow=after;restore();assert.equal(mesh.castShadow,after);assert.equal(mesh.material,material);assert.equal(disposed,1);}
+ for(const[before,after]of[[true,false],[false,true]]){mesh.castShadow=before;mesh.userData.sceneryCastShadow=before;const restore=showPartAppearance(root,true,false);assert.equal(mesh.castShadow,before);const clone=mesh.material as MeshStandardMaterial;assert.equal(clone.opacity,.5);assert.equal(clone.transparent,true);let disposed=0;clone.addEventListener('dispose',()=>disposed++);mesh.userData.sceneryCastShadow=after;restore();assert.equal(mesh.castShadow,after);assert.equal(mesh.material,material);assert.equal(disposed,1);}
  geometry.dispose();material.dispose();
 });
