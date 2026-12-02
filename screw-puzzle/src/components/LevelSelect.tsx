@@ -206,11 +206,11 @@ export default function LevelSelect({ onBack, onSelect, mode = "solo" }: {
     </header>
     {mode==="solo"&&<div className="level-save-account-note">{account.restoring||cloud.loading?"Loading cloud progress…":cloud.error?<><span role="status">{cloud.error}</span><button type="button" onClick={cloud.refresh}>Retry</button></>:account.playerId?"Your progress follows your account.":<button type="button" onClick={account.open}>Sign in to save your progress</button>}</div>}
     <div className="world-atmosphere" aria-hidden="true">{Array.from({length:6},(_,index) => <span key={index} style={{"--prop":index} as CSSProperties}><svg viewBox="0 0 48 72"><path d="M19 34h10v30l-5 5-5-5z" fill="currentColor" opacity=".6"/><circle cx="24" cy="24" r="19" fill="currentColor"/><path d="M14 24h20M24 14v20" stroke="#fff" strokeWidth="5" strokeLinecap="round"/></svg></span>)}</div>
-    <div className="difficulty-tabs" role="tablist" aria-label="World difficulty" style={{ "--active-tab": DIFFICULTIES.indexOf(selectedDifficulty) } as CSSProperties}>
+    <div className="difficulty-tabs" role="tablist" aria-label="World difficulty" style={{ "--tab-count": tabs.length, "--active-tab": DIFFICULTIES.indexOf(selectedDifficulty) } as CSSProperties}>
       <span className="difficulty-liquid" aria-hidden="true"><span key={selectedDifficulty} className="liquid-surface" /></span>
       {tabs.map((tab,index) => <button key={tab} id={`difficulty-${tab}`} data-difficulty={tab} role="tab" type="button" aria-selected={selectedDifficulty === tab} aria-controls="worlds-list" tabIndex={selectedDifficulty === tab ? 0 : -1}
       onClick={() => chooseDifficulty(tab)} onKeyDown={event => {
-        const next = event.key === "ArrowRight" ? (index+1)%3 : event.key === "ArrowLeft" ? (index+2)%3 : event.key === "Home" ? 0 : event.key === "End" ? 2 : null;
+        const next = event.key === "ArrowRight" ? (index+1)%tabs.length : event.key === "ArrowLeft" ? (index+tabs.length-1)%tabs.length : event.key === "Home" ? 0 : event.key === "End" ? tabs.length-1 : null;
         if (next === null) return; event.preventDefault(); chooseDifficulty(tabs[next]); document.getElementById(`difficulty-${tabs[next]}`)?.focus();
       }}>{tab}</button>)}</div>
     <ol ref={track} id="worlds-list" role="tabpanel" aria-labelledby={`difficulty-${difficulty}`} aria-busy={tabPhase === "out"} inert={tabPhase === "out"} className="level-list" aria-label="Level previews" onKeyDown={keyNavigate}>

@@ -1,4 +1,4 @@
-# Graphics quality — 0.1.62
+# Graphics quality — 0.1.63
 
 Settings on the home screen and in-game menu offer Low and High using native radio controls. High is the default. The selection applies immediately to the current renderer without restarting the puzzle. The selector supports keyboard navigation, visible focus, large phone labels and reduced-motion preferences.
 
@@ -8,13 +8,13 @@ Settings on the home screen and in-game menu offer Low and High using native rad
 | --- | --- | --- |
 | 3D pixel ratio | .85 | Native ratio clamped to 1–1.25 phone/coarse or 1–1.5 desktop |
 | Detailed materials | Colour maps, emissive cues and vertex contact shading; no optional bump/reflection work | Existing full recipes |
-| Sakura/Western/Campsite/Route 67/Carnival/Oasis/Autumn/Construction/Zoo/Castle shadows | Disabled | Cached filtered sun shadows |
-| Night Shift essential shadows | Four 256² floodlight maps | Four 512² floodlight maps |
+| Sakura/Western/Campsite/Route 67/Carnival/Oasis/Autumn/Construction/Zoo/Castle/Cottage/Arctic shadows | Disabled | Cached filtered sun shadows |
+| Night Shift/Paris essential shadows | Four 256² floodlight maps | Four 512² floodlight maps |
 | Studio environment | Disabled and released; compensated diffuse fill | Subdued generated PMREM environment (.12) |
 | Campsite sparks | 4 | 10 |
 | Poof puffs | 4 | 8 |
 
-Other worlds retain their existing material/lighting style; every level benefits from the lower 3D render resolution. HTML controls/text, the illustrated Night sky and gallery photographs retain their normal resolution. Actual frame-rate improvement varies by hardware and bottleneck; draw counts and buffer dimensions are not FPS measurements. Campsite also has reduced-count ripples, reeds and butterflies; see its [visual upgrade](campsite-visual-upgrade.md). The ten detailed daytime worlds use matched daylight fill across presets rather than changing overall exposure.
+Other worlds retain their existing material/lighting style; every level benefits from the lower 3D render resolution. HTML controls/text, the illustrated Night sky and gallery photographs retain their normal resolution. Actual frame-rate improvement varies by hardware and bottleneck; draw counts and buffer dimensions are not FPS measurements. Campsite also has reduced-count ripples, reeds and butterflies; see its [visual upgrade](campsite-visual-upgrade.md). The twelve detailed daytime worlds use matched daylight fill across presets rather than changing overall exposure.
 
 Release 0.1.55 adds [Route 67](route67-visual-upgrade.md) to the same enhanced pipeline, making four detailed worlds. Its dust/petal counts reduce on Low; beacon/motel cues remain steady with reduced motion. Unused map slots remain explicit null during all preset transitions.
 
@@ -29,6 +29,8 @@ Release 0.1.60 adds [Construction Crew](construction-visual-upgrade.md): Low red
 Release 0.1.61 adds [Zoo](zoo-visual-upgrade.md), the third Medium upgrade. Low reduces mist 8→3, ripples 3→1 and fringes 2→1. Night now uses eleven grouped shadowed spots, with 622,592 / 2,490,368 Low/High shadow pixels. All powers and source-retirement rules remain the same across presets. A camera-centred illustrated sky follows view rotation without illumination or autonomous drift. Two small depth-tested halo batches avoid a full-screen bloom pass.
 
 Release 0.1.62 upgrades [Royal Castle Courtyard](castle-visual-upgrade.md). Low reduces brazier embers 6→2 and fringes 2→1. Night Shift replaces eleven shadowed sources with four fixed side floods, each ten percent below the former street-lamp power. Shadow pixels fall by about 58%, to 262,144 / 1,048,576 Low/High. The darker panoramic sky is converted once to a bounded 512px cube, then rendered directly with the final camera orientation: no camera-follow update, sky meshes or autonomous drift.
+
+Release 0.1.63 adds [Cottage/Arctic](winter-visual-upgrade.md) and [Paris After Dark](level-paris.md). Winter snow/dust and steam reduce 8→3 and 4→2 on Low, while reduced motion hides particles and steadies glass. Paris keeps the four approved shadowed floodlights and night fill on both presets. The renderer-managed night sky now uses 768px faces (about 13.5–18 MiB colour storage, depending on mip allocation); stars have twice their preceding angular radius. Conversion happens once per mount, with no follow-camera work or environment lighting.
 
 ## Persistence and gameplay invariants
 

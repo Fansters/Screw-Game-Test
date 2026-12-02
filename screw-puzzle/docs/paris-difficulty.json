@@ -1,0 +1,35 @@
+{
+  "level": "paris",
+  "layout": 1,
+  "screws": 150,
+  "triangles": 147008,
+  "initial": 10,
+  "initialPercent": 6.666666666666667,
+  "exposed": [
+    "paris-tower-leg-2-0",
+    "paris-tower-gallery-1-0",
+    "paris-tower-gallery-1-1",
+    "paris-french-flag",
+    "paris-cafe-chimney-0",
+    "paris-kiosk-finial",
+    "paris-kiosk-pastries",
+    "paris-fountain-4",
+    "paris-fountain-5",
+    "paris-flower-cart-2"
+  ],
+  "depths": {
+    "0": 43,
+    "1": 26,
+    "2": 13,
+    "3": 10,
+    "4": 8,
+    "5": 15,
+    "6": 10,
+    "7": 5,
+    "8": 6,
+    "9": 7,
+    "10": 5,
+    "11": 2
+  },
+  "close": []
+}

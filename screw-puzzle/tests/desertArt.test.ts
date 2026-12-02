@@ -22,7 +22,7 @@ test('Route 67 render upgrade preserves source solids, every fixing and exposed 
     const seven=desertArtGeometry(second,geometryFor(second),routeX);
     assert.equal(seven.index!.count/3,24,'the second glyph is the top bar and diagonal seven');seven.dispose();
     const originals=new Map(model.pieces.map(p=>{const g=geometryFor(p);return[g,Array.from(g.attributes.position.array)] as const;}));
-    assert.equal(hasEnhancedScenery('desert'),true);assert.equal(hasEnhancedScenery('cottage'),false);const batches=modelBatches('desert');let triangles=0;
+    assert.equal(hasEnhancedScenery('desert'),true);assert.equal(hasEnhancedScenery('jungle'),false);const batches=modelBatches('desert');let triangles=0;
     for(const b of batches){
       const g=b.geometry,p=g.attributes.position;
       assert.equal(g.attributes.uv.count,p.count);assert.equal(g.attributes.color.count,p.count);

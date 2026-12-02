@@ -1,3 +1,6 @@
+import {parisSurface} from '../scene/parisArt';
+import {isNightWorld} from '../scene/nightShiftConfig';
+import {winterSurface} from '../scene/winterArt';
 import {castleSurface} from '../scene/castleArt';
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -87,7 +90,7 @@ export default function House({ level, removedParts, fallingParts, fadedPart, ou
   fadedPart?: PartId; outlinedPart?: PartId; readPhysics: ReadPhysics; looseNow: () => number;
 }) {
   const parts: readonly PartId[] = LEVEL_MODELS[level].parts;
-  const quality=useGraphicsQuality(),shadows=graphicsProfile(quality,false,level==='nightshift').shadows&&(hasEnhancedScenery(level)||level==='nightshift');
+  const quality=useGraphicsQuality(),shadows=graphicsProfile(quality,false,isNightWorld(level)).shadows&&(hasEnhancedScenery(level)||isNightWorld(level));
   const batchesByPart = useMemo(() => {
     const batches = modelBatches(level);
     return new Map(parts.map((part) => [part, batches.filter((batch) => batch.part === part)]));
@@ -97,7 +100,7 @@ export default function House({ level, removedParts, fallingParts, fadedPart, ou
       faded={part === fadedPart} outlined={part === outlinedPart} quality={quality} readPhysics={readPhysics} looseNow={looseNow} onFallFinished={onFallFinished}>
       {batchesByPart.get(part)!.map((batch) => <mesh key={`${batch.color}:${batch.smooth}`} geometry={batch.geometry} castShadow={shadows && batch.shadowCaster} receiveShadow={shadows}
         userData={{sceneryCastShadow:shadows&&batch.shadowCaster}}>
-        {level==='castle'?<meshStandardMaterial {...materialForQuality(castleSurface(part,batch.color),quality)}/>:level==='zoo'?<meshStandardMaterial {...materialForQuality(zooSurface(part,batch.color),quality)}/>:level==='construction'?<meshStandardMaterial {...materialForQuality(constructionSurface(part,batch.color),quality)}/>:level==='autumn'?<meshStandardMaterial {...materialForQuality(autumnSurface(part,batch.color),quality)}/>:level==='oasis'?<meshStandardMaterial {...materialForQuality(oasisSurface(part,batch.color),quality)}/>:level==='carnival'?<meshStandardMaterial {...materialForQuality(carnivalSurface(part,batch.color),quality)}/>:level==='nightshift'?<meshStandardMaterial {...materialForQuality(nightSurface(part,batch.color),quality)}/>:level === "desert" ? <meshStandardMaterial {...materialForQuality(desertSurface(part,batch.color),quality)} /> : level === "campsite" ? <meshStandardMaterial {...materialForQuality(campSurface(part,batch.color),quality)} /> : level === "western" ? <meshStandardMaterial {...materialForQuality(westernSurface(part,batch.color),quality)} /> : level === "sakura" ? <meshStandardMaterial {...materialForQuality(sakuraSurface(part,batch.color),quality)} /> : <>
+        {level==='paris'?<meshStandardMaterial {...materialForQuality(parisSurface(part,batch.color),quality)}/>:level==='cottage'||level==='arctic'?<meshStandardMaterial {...materialForQuality(winterSurface(part,batch.color),quality)}/>:level==='castle'?<meshStandardMaterial {...materialForQuality(castleSurface(part,batch.color),quality)}/>:level==='zoo'?<meshStandardMaterial {...materialForQuality(zooSurface(part,batch.color),quality)}/>:level==='construction'?<meshStandardMaterial {...materialForQuality(constructionSurface(part,batch.color),quality)}/>:level==='autumn'?<meshStandardMaterial {...materialForQuality(autumnSurface(part,batch.color),quality)}/>:level==='oasis'?<meshStandardMaterial {...materialForQuality(oasisSurface(part,batch.color),quality)}/>:level==='carnival'?<meshStandardMaterial {...materialForQuality(carnivalSurface(part,batch.color),quality)}/>:isNightWorld(level)?<meshStandardMaterial {...materialForQuality(nightSurface(part,batch.color),quality)}/>:level === "desert" ? <meshStandardMaterial {...materialForQuality(desertSurface(part,batch.color),quality)} /> : level === "campsite" ? <meshStandardMaterial {...materialForQuality(campSurface(part,batch.color),quality)} /> : level === "western" ? <meshStandardMaterial {...materialForQuality(westernSurface(part,batch.color),quality)} /> : level === "sakura" ? <meshStandardMaterial {...materialForQuality(sakuraSurface(part,batch.color),quality)} /> : <>
         <meshStandardMaterial color={levelMaterialColor(batch.color)} roughness={part.startsWith("space-") && batch.color === SPACE_GLASS_COLOR ? .15 : part.startsWith("ship-water-") || /^zoo-(pool-water|stream|cascade)/.test(part) ? 0.24 : 0.8}
           side={/^space-(radar-bowl|comms-dish-)/.test(part) ? DoubleSide : FrontSide}
           transparent={part.startsWith("space-") && batch.color === SPACE_GLASS_COLOR}

@@ -29,6 +29,7 @@ for (let bay = 1; bay <= 8; bay += 1) {
 }
 
 function generateColorPuzzle(level: LevelId, seed: number, template: readonly Screw[], opening: ReadonlySet<string> | undefined, legacyTitanicLayout: boolean) {
+  if(level==='paris')return generateLayeredPuzzle(seed,template,opening,true);
   if(level==='nightshift')return generateLayeredPuzzle(seed,template,opening,true);
   if (level === "western") return generateLayeredPuzzle(seed, template, opening, true);
   if (level === "sakura") return generateLayeredPuzzle(seed, template, opening, true);

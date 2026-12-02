@@ -17,7 +17,7 @@ test('Zoo render upgrade preserves source solids, every fixing and exposed head,
   try{
     const model=LEVEL_MODELS.zoo,fixings=JSON.stringify(soloLevelTemplate('zoo'));
     const originals=new Map(model.pieces.map(p=>{const g=geometryFor(p);return[g,Array.from(g.attributes.position.array)] as const;}));
-    assert.equal(hasEnhancedScenery('zoo'),true);assert.equal(hasEnhancedScenery('cottage'),false);const batches=modelBatches('zoo');let triangles=0;
+    assert.equal(hasEnhancedScenery('zoo'),true);assert.equal(hasEnhancedScenery('jungle'),false);const batches=modelBatches('zoo');let triangles=0;
     for(const b of batches){
       const g=b.geometry,p=g.attributes.position;
       assert.equal(g.attributes.uv.count,p.count);assert.equal(g.attributes.color.count,p.count);

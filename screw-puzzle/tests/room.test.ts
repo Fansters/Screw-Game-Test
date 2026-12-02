@@ -912,3 +912,29 @@ test("Western co-op keeps owned boxes, reconnects and finishes the new Hard worl
  assert.equal(returned.state().game.status,"won");assert.equal(returned.state().game.removed.length,216);assert.equal(returned.state().lifelines,3);assert.deepEqual(returned.state(),leader.state());
  leader.send({type:"propose",round:0,level:"western"});const proposal=returned.state().nextRound!;leader.send({type:"next-ready",round:0,proposal:proposal.revision,ready:true});returned.send({type:"next-ready",round:0,proposal:proposal.revision,ready:true});assert.equal(leader.state().round,1);assert.equal(leader.state().id,room);assert.equal(leader.state().paused,true);
 });
+
+test("both seats select, refresh, solve and restart Paris After Dark with one shared level", (t) => {
+  const { leader, guest, room, makePeer, close, advance } = fixture(245, "paris");
+  t.after(close);
+  const initial = leader.state();
+  assert.equal(initial.game.colors.length, 150);
+  const { solution } = generateSoloPuzzle("paris", initial.seed);
+  const token = guest.seat().token;
+  guest.disconnect();
+  const refreshed = makePeer();
+  refreshed.send({ type: "join", room, token, levelVersion: ROOM_LEVEL_VERSION });
+  assert.equal(refreshed.state().level, "paris");
+  for (const [index, screw] of solution.entries()) {
+    (index % 2 ? refreshed : leader).collect({ type: "select", round: 0, screw });
+    assert.equal(leader.state().game.removed.length, index + 1, screw);
+    assert.deepEqual(leader.state(), refreshed.state());
+    advance(LOOSE_LIFETIME_MS + ROOM_PHYSICS_DELAY_MS + 10);
+  }
+  assert.equal(refreshed.state().game.status, "won");
+  assert.equal(refreshed.state().players.reduce((n, player) => n + player.collected, 0), 150);
+  leader.send({ type: "reset", round: 0 });
+  assert.equal(refreshed.state().started, true);
+  assert.equal(refreshed.state().level, "paris");
+  assert.equal(refreshed.state().game.removed.length, 0);
+  assert.equal(refreshed.state().paused, true);
+});

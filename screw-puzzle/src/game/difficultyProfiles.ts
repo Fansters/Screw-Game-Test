@@ -20,3 +20,6 @@ export const HARD_PROFILE = Object.freeze({
  screwBudget: [198, 240] as const, openingExposure: [.10, .18] as const,
  typicalCoverDepth: [4, 6] as const, openingMatches: [1, 2] as const, plannedTrayPeak: 3,
 });
+
+/** Night landmarks: fewer openings and deeper physical reveals, same game rules. */
+export const RAGE_PROFILE=Object.freeze({screwBudget:[140,160] as const,openingExposure:[.06,.10] as const,typicalCoverDepth:[5,8] as const,openingMatches:[1,2] as const,plannedTrayPeak:4});

@@ -8,14 +8,15 @@ import {LOOSE_LIFETIME_MS,SMOKE_DURATION_MS} from '../scene/loosePhysics';
 import type {LooseParts} from '../scene/loosePhysics';
 
 /** Four fixed sources remain available through the entire round. */
-export default function NightShiftLighting({revision,readPhysics}:{revision:string;readPhysics:()=>{parts:LooseParts;now:number}}){
+export default function NightShiftLighting({revision,readPhysics,level='nightshift'}:{level?:'paris'|'nightshift';revision:string;readPhysics:()=>{parts:LooseParts;now:number}}){
   const {gl,scene,size}=useThree(),lamps=useRef<(SpotLight|null)[]>([]),dirty=useRef(true);
   const quality=useGraphicsQuality(),profile=nightShadowProfile(quality,size.width<700||window.matchMedia('(pointer:coarse)').matches),mapSize=profile.shadowMapSize;
-  const targets=useMemo(()=>NIGHT_FLOODLIGHTS.map(config=>{const target=new Object3D();target.position.set(...config.target);return target;}),[]);
-  const housings=useMemo(()=>NIGHT_FLOODLIGHTS.map(config=>{
+  const configs=useMemo(()=>NIGHT_FLOODLIGHTS.map(c=>level==='paris'?{...c,position:[c.position[0],7.6,c.position[2]] as [number,number,number],target:[c.target[0],2.2,c.target[2]] as [number,number,number]}:c),[level]);
+  const targets=useMemo(()=>configs.map(config=>{const target=new Object3D();target.position.set(...config.target);return target;}),[configs]);
+  const housings=useMemo(()=>configs.map(config=>{
     const direction=new Vector3(...config.target).sub(new Vector3(...config.position)).normalize();
     return{position:new Vector3(...config.position).addScaledVector(direction,-.09),rotation:new Quaternion().setFromUnitVectors(new Vector3(0,0,1),direction)};
-  }),[]);
+  }),[configs]);
   useLayoutEffect(()=>{
     const previous=scene.environment,intensity=scene.environmentIntensity,auto=gl.shadowMap.autoUpdate;
     scene.environment=null;scene.environmentIntensity=0;gl.shadowMap.autoUpdate=false;dirty.current=true;
@@ -36,7 +37,7 @@ export default function NightShiftLighting({revision,readPhysics}:{revision:stri
     <ambientLight intensity={NIGHT_LIGHTING.ambient}/>
     <hemisphereLight args={['#aebbd0','#111827',NIGHT_LIGHTING.hemisphere]}/>
     <directionalLight name="night-moon" position={[-4,10,6]} color="#aebbd0" intensity={NIGHT_LIGHTING.moon}/>
-    {NIGHT_FLOODLIGHTS.map((config,index)=><group key={config.id}>
+    {configs.map((config,index)=><group key={config.id}>
       <primitive object={targets[index]}/>
       <spotLight ref={lamp=>{lamps.current[index]=lamp;}} name={`night-light-${config.id}`} position={config.position} target={targets[index]}
         color={config.color} intensity={config.intensity} distance={config.distance} decay={2} angle={config.angle} penumbra={.65} castShadow

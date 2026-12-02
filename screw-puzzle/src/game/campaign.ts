@@ -1,6 +1,6 @@
 import type { LevelId } from "./types.ts";
 export type { LevelId } from "./types.ts";
-export const DIFFICULTIES = ["easy", "medium", "hard"] as const;
+export const DIFFICULTIES = ["easy", "medium", "hard", "rage-bait"] as const;
 export type Difficulty = typeof DIFFICULTIES[number];
 
 export const CAMPAIGN_LEVELS = [
@@ -17,12 +17,14 @@ export const CAMPAIGN_LEVELS = [
   { id: "autumn", title: "Autumn Countryside", difficulty: "medium", available: true },
   { id: "sakura", title: "Sakura Sanctuary", difficulty: "hard", available: true },
   { id: "western", title: "Wild West Junction", difficulty: "hard", available: true },
+  { id: "paris", title: "Paris After Dark", difficulty: "rage-bait", available: true },
 ] as const;
 
 const grouped = {
   easy: CAMPAIGN_LEVELS.filter(level => level.difficulty === "easy"),
   medium: CAMPAIGN_LEVELS.filter(level => level.difficulty === "medium"),
   hard: CAMPAIGN_LEVELS.filter(level => level.difficulty === "hard"),
+  "rage-bait": CAMPAIGN_LEVELS.filter(level => level.difficulty === "rage-bait"),
 };
 export const levelsForDifficulty = (difficulty: Difficulty) => grouped[difficulty];
 export function levelIdentity(id: LevelId) {

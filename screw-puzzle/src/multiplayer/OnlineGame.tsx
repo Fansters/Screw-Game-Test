@@ -200,7 +200,7 @@ export default function OnlineGame({ onBack }: { onBack: (levels: boolean) => vo
     return[{slot,color:box.color,count:box.screws.length,own,owner:owner?own?"Your box":`${seat?.identity?.name??`Player ${owner.number}`}'s box`:"Shared lifeline"}];
   }).sort((a,b)=>Number(b.own)-Number(a.own)||a.slot-b.slot):[];
   const blockNotice = room.blocked?.round === round && room.blocked.sequence !== expiredBlock ? room.blocked.reason : null;
-  return <div className={`game-layout online-layout${revealed ? " level-revealed" : ""}`} onContextMenu={(event) => event.preventDefault()}>
+  return <div className={`game-layout${snapshot?.level==='paris'?' prototype-night':''} online-layout${revealed ? " level-revealed" : ""}`} onContextMenu={(event) => event.preventDefault()}>
     {!game && <HomeScene />}
     {snapshot && (loadedView !== loadingKey || !revealed) && <LevelLoading key={loadingKey} title={levelTitle}
       stage={assets?.ready ? localReady ? "Positioning camera" : "Warming scene" : assets?.stage} error={assets?.error}

@@ -1,3 +1,5 @@
+import {parisArtGeometry} from './parisArt.ts';
+import {winterArtGeometry} from './winterArt.ts';
 import {castleArtGeometry} from './castleArt.ts';
 import { sakuraArtGeometry, sakuraContactPainter } from "./sakuraArt.ts";
 import {westernArtGeometry} from "./westernArt.ts";
@@ -34,7 +36,7 @@ function buildBatches(level: LevelId) {
     if(level==='desert'&&!desertRenderPiece(piece,routeCenterX))continue;
     if(level==='nightshift'&&!nightRenderPiece(piece,routeCenterX))continue;
     const original = geometryFor(piece);
-    const art = level === "sakura" ? sakuraArtGeometry(piece, original) : level === "western" ? westernArtGeometry(piece, original) : level === "campsite" ? campArtGeometry(piece, original) : level === "desert" ? desertArtGeometry(piece,original,routeCenterX) : level==='nightshift'?nightArtGeometry(piece,original,routeCenterX):level==='carnival'?carnivalArtGeometry(piece,original):level==='oasis'?oasisArtGeometry(piece,original):level==='autumn'?autumnArtGeometry(piece,original):level==='construction'?constructionArtGeometry(piece,original):level==='zoo'?zooArtGeometry(piece,original):level==='castle'?castleArtGeometry(piece,original):undefined;
+    const art = level === "sakura" ? sakuraArtGeometry(piece, original) : level === "western" ? westernArtGeometry(piece, original) : level === "campsite" ? campArtGeometry(piece, original) : level === "desert" ? desertArtGeometry(piece,original,routeCenterX) : level==='nightshift'?nightArtGeometry(piece,original,routeCenterX):level==='carnival'?carnivalArtGeometry(piece,original):level==='oasis'?oasisArtGeometry(piece,original):level==='autumn'?autumnArtGeometry(piece,original):level==='construction'?constructionArtGeometry(piece,original):level==='zoo'?zooArtGeometry(piece,original):level==='castle'?castleArtGeometry(piece,original):level==='cottage'||level==='arctic'?winterArtGeometry(piece,original):level==='paris'?parisArtGeometry(piece,original):undefined;
     const source = art ?? original;
     const geometry = source.index ? source.toNonIndexed() : source.clone();
     art?.dispose();

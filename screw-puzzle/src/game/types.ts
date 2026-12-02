@@ -1,7 +1,7 @@
 export const SCREW_COLOR_ORDER = ["red", "blue", "yellow", "green", "orange", "purple", "brown", "pink", "grey", "cyan", "black", "lime"] as const;
 export type ScrewColor = typeof SCREW_COLOR_ORDER[number];
 export type GameStatus = "playing" | "won" | "lost";
-export const LEVEL_IDS = ["cottage", "campsite", "desert", "construction", "carnival", "zoo", "castle", "arctic", "oasis", "jungle", "autumn", "sakura", "western"] as const;
+export const LEVEL_IDS = ["cottage", "campsite", "desert", "construction", "carnival", "zoo", "castle", "arctic", "oasis", "jungle", "autumn", "sakura", "western", "paris"] as const;
 // Archived sources/saves stay readable to tools, but cannot be selected or hosted.
 export type LevelId = typeof LEVEL_IDS[number] | "titanic" | "space" | "nightshift";
 export function isLevelId(value: unknown): value is LevelId {
@@ -75,8 +75,9 @@ export type AutumnPartId = `autumn-${string}`;
 export type JunglePartId = `jungle-${string}`;
 export type SpacePartId = `space-${string}`;
 export type CampsitePartId = `camp-${string}`;
+export type ParisPartId = `paris-${string}`;
 export type NightPartId = `night-${string}`;
-export type PartId = typeof PART_IDS[number] | TitanicPartId | CampsitePartId | DesertPartId | ConstructionPartId | CarnivalPartId | ZooPartId | SpacePartId | CastlePartId | ArcticPartId | OasisPartId | JunglePartId | AutumnPartId | SakuraPartId | WesternPartId | NightPartId;
+export type PartId = typeof PART_IDS[number] | TitanicPartId | CampsitePartId | DesertPartId | ConstructionPartId | CarnivalPartId | ZooPartId | SpacePartId | CastlePartId | ArcticPartId | OasisPartId | JunglePartId | AutumnPartId | SakuraPartId | WesternPartId | NightPartId | ParisPartId;
 
 export type Screw = {
   id: string;

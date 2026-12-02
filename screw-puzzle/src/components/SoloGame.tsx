@@ -167,7 +167,7 @@ export default function SoloGame({ level, initial, cloud, audio, onExit, onLoadi
   useEffect(() => {
     onLoadingStage(level, revealed ? null : run.ready ? "Positioning camera" : "Warming scene");
   }, [level, revealed, run.ready, onLoadingStage]);
-  return <div className={`game-layout solo-layout${revealed ? " level-revealed" : ""}${prototype?' prototype-night':''}`} onPointerDownCapture={() => audio.enable()} onContextMenu={(event) => event.preventDefault()}>
+  return <div className={`game-layout solo-layout${revealed ? " level-revealed" : ""}${prototype||level==='paris'?' prototype-night':''}`} onPointerDownCapture={() => audio.enable()} onContextMenu={(event) => event.preventDefault()}>
     <GameScene level={level} resetCameraSequence={resetCameraSequence} logical={run.logical} fallingParts={run.fallingParts} round={run.round} onFallFinished={finishFall}
       releases={run.releases} onLooseDismiss={(part) => dispatch({ type: "dismiss", part, now: performance.now() })}
       view={view} onCameraArrive={cameraArrived} playable={playable} onReady={sceneReady} onScrewSelect={selectScrew}

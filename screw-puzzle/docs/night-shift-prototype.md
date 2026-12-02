@@ -1,10 +1,14 @@
-# Route 67: Night Shift — 0.1.62
+# Route 67: Night Shift — 0.1.63
 
 Open **Start → Hard → Try Night Shift**, or use `?prototype=nightshift`. This is a separate solo lighting lab, with an introduction before the first click. It is not an additional numbered Hard campaign world.
 
+## Current sky update — 0.1.63
+
+The shared renderer-managed sky now converts a 3072×1536 panorama once to a **768px cube**, up from 512. Stars have **twice their former angular radius**. This modest resolution increase uses about 13.5–18 MiB of colour texture storage depending on mip allocation; the source panorama is released after conversion. No per-frame sky transform, extra lighting or autonomous movement returns. Powers, four-source count, dark gradient and essential shadow budgets remain as approved. Paris After Dark is now a separate numbered Rage-bait campaign world with saves, co-op and a leaderboard; this lab remains isolated. The older release sections below describe history.
+
 ## New geometry policy
 
-Future new levels target **about 200,000 scenery triangles**, until the owner evaluates that detail level and requests another change. Existing worlds are not automatically reduced. Preserve the major silhouettes, use appropriate material maps, and spend geometry on visible forms rather than excessive bevel subdivisions or tiny round decoration. Count scenery separately from resident screws, particles and UI; small prototypes may be below the target without padding.
+The current Paris night level targets **125,000–150,000 scenery triangles**. The two winter upgrades target around **150,000**. This supersedes the earlier 200k target for this request. Existing worlds are not automatically reduced. Preserve the major silhouettes, use appropriate material maps, and spend geometry on visible forms rather than excessive bevel subdivisions or tiny round decoration. Count scenery separately from resident screws, particles and UI; small prototypes may be below the target without padding.
 
 Night Shift's original scenery has **199,016 triangles / 377 batches**. Four simple flood fixtures now bring the static scenery total to **199,072 triangles**, with screws/UI and the renderer's background draw counted separately. The independent `night-*` model uses economical bevels and tiny decoration; baked transforms stay intact. Normal daytime Route 67's 216 fixings, layout 3, geometry and records remain unchanged.
 

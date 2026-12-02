@@ -79,3 +79,6 @@ import {createWesternModel} from "../scene/westernModel.ts";
 import {WESTERN_BLOCKERS,WESTERN_EXPOSED_IDS} from "../scene/westernAudit.ts";
 const western=createWesternModel();installLevel("western",western,{blockers:WESTERN_BLOCKERS,exposed:WESTERN_EXPOSED_IDS});
 export const WESTERN_MODEL=western.model,WESTERN_MOUNTS=western.mounts;
+
+import{createParisModel}from'../scene/parisModel.ts';import{PARIS_BLOCKERS,PARIS_EXPOSED_IDS}from'../scene/parisAudit.ts';
+const paris=createParisModel();installLevel('paris',paris,{blockers:PARIS_BLOCKERS,exposed:PARIS_EXPOSED_IDS});export const PARIS_MODEL=paris.model;

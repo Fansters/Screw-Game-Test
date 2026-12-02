@@ -17,7 +17,7 @@ test('Autumn render upgrade preserves source solids, every fixing and exposed he
   try{
     const model=LEVEL_MODELS.autumn,fixings=JSON.stringify(soloLevelTemplate('autumn'));
     const originals=new Map(model.pieces.map(p=>{const g=geometryFor(p);return[g,Array.from(g.attributes.position.array)] as const;}));
-    assert.equal(hasEnhancedScenery('autumn'),true);assert.equal(hasEnhancedScenery('cottage'),false);const batches=modelBatches('autumn');let triangles=0;
+    assert.equal(hasEnhancedScenery('autumn'),true);assert.equal(hasEnhancedScenery('jungle'),false);const batches=modelBatches('autumn');let triangles=0;
     for(const b of batches){
       const g=b.geometry,p=g.attributes.position;
       assert.equal(g.attributes.uv.count,p.count);assert.equal(g.attributes.color.count,p.count);

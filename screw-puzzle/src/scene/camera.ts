@@ -9,6 +9,7 @@ export const CAMERA_POSES = {
 } satisfies Record<CameraView, { position: [number, number, number]; target: [number, number, number] }>;
 
 export const PLAY_CAMERA_POSES = {
+  paris: { position: [11.4, 10.4, 20.8], target: [0,2.4,0] },
   nightshift: { position: [-7.5,8.1,16.5], target: [0,1.25,0] },
   western: { position: [11.7, 11.8, 21.8], target: [0, 2.15, 0] },
   sakura: { position: [11.5, 11.5, 20.5], target: [0, 2.15, 0] },
@@ -27,6 +28,7 @@ export const PLAY_CAMERA_POSES = {
   campsite: { position: [11.8, 10.4, 16.7], target: [0, 1.1, 0] },
 } satisfies Record<LevelId, typeof CAMERA_POSES.house>;
 const centers = {
+  paris: new Vector3(...PLAY_CAMERA_POSES.paris.target),
   nightshift: new Vector3(...PLAY_CAMERA_POSES.nightshift.target),
   western: new Vector3(...PLAY_CAMERA_POSES.western.target),
   sakura: new Vector3(...PLAY_CAMERA_POSES.sakura.target),
@@ -45,6 +47,7 @@ const centers = {
   campsite: new Vector3(...PLAY_CAMERA_POSES.campsite.target),
 };
 const overviewDistances = {
+  paris: centers.paris.distanceTo(new Vector3(...PLAY_CAMERA_POSES.paris.position)),
   nightshift: centers.nightshift.distanceTo(new Vector3(...PLAY_CAMERA_POSES.nightshift.position)),
   western: centers.western.distanceTo(new Vector3(...PLAY_CAMERA_POSES.western.position)),
   sakura: centers.sakura.distanceTo(new Vector3(...PLAY_CAMERA_POSES.sakura.position)),

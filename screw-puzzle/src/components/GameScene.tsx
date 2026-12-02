@@ -1,3 +1,5 @@
+import WorldAtmosphere from './WorldAtmosphere';
+import {isNightWorld} from '../scene/nightShiftConfig';
 import CastleAmbience from './CastleAmbience';
 import { Suspense, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { MutableRefObject } from "react";
@@ -277,14 +279,14 @@ function SceneContents({ level = "cottage", resetCameraSequence, logical, fallin
   }, [gl, gestures, playable, round, onPreview]);
   return <>
     <PerspectiveCamera makeDefault position={TITLE_CAMERA} fov={42} near={0.1} far={65} zoom={Math.min(1, size.width / size.height / (level === "titanic" ? 1.12 : 0.85))} />
-    {level==='nightshift'?<NightShiftLighting revision={`${logical.removedParts.length}`} readPhysics={()=>physicsFrame.current}/>:hasEnhancedScenery(level) ? <SceneryLighting level={level} revision={`${logical.removedParts.length}`} readPhysics={() => physicsFrame.current} /> : <><ambientLight intensity={0.55} /><hemisphereLight args={["#fff7e7", "#8cabb5", 0.9]} />
+    {isNightWorld(level)?<NightShiftLighting level={level==='paris'?'paris':'nightshift'} revision={`${logical.removedParts.length}`} readPhysics={()=>physicsFrame.current}/>:hasEnhancedScenery(level) ? <SceneryLighting level={level} revision={`${logical.removedParts.length}`} readPhysics={() => physicsFrame.current} /> : <><ambientLight intensity={0.55} /><hemisphereLight args={["#fff7e7", "#8cabb5", 0.9]} />
     <directionalLight position={[5, 10, 7]} intensity={2.3} /><directionalLight position={[-6, 5, -5]} intensity={0.85} color="#d7eeff" /></>}
-    {level!=='nightshift'&&(level !== "titanic" || view === "title") && <FloatingTitle text={levelIdentity(level)?.title ?? "Screw it!"} menu={view === "title"} height={level === "western" ? 8.3 : level === "sakura" ? 8.1 : level === "autumn" ? 8.1 : level === "jungle" ? 8.3 : level === "oasis" ? 7.8 : level === "arctic" ? 8.1 : level === "castle" ? 8.6 : level === "space" ? 8.8 : level === "carnival" ? 9.4 : level === "zoo" ? 7.4 : undefined} />}
+    {!isNightWorld(level)&&(level !== "titanic" || view === "title") && <FloatingTitle text={levelIdentity(level)?.title ?? "Screw it!"} menu={view === "title"} height={level === "western" ? 8.3 : level === "sakura" ? 8.1 : level === "autumn" ? 8.1 : level === "jungle" ? 8.3 : level === "oasis" ? 7.8 : level === "arctic" ? 8.1 : level === "castle" ? 8.6 : level === "space" ? 8.8 : level === "carnival" ? 9.4 : level === "zoo" ? 7.4 : undefined} />}
     <House key={`house-${round}`} level={level} removedParts={logical.removedParts} fallingParts={fallingParts}
       outlinedPart={outlinedPart} fadedPart={fadedPart} readPhysics={() => physicsFrame.current} looseNow={looseNow}
       onFallFinished={(part) => onFallFinished(part, round)} />
-    <ScrewField key={`screws-${round}`} game={logical} wiggleRef={wiggle} night={level==='nightshift'} />
-    {level==='nightshift'&&<><NightSky/><NightEmitterGlows removedParts={logical.removedParts}/></>}
+    <ScrewField key={`screws-${round}`} game={logical} wiggleRef={wiggle} night={isNightWorld(level)} />
+    {isNightWorld(level)&&<><NightSky/>{level==='nightshift'&&<NightEmitterGlows removedParts={logical.removedParts}/>}</>}
     {level === "campsite" && <CampsiteAmbience removedParts={logical.removedParts} />}
     {level === "desert" && <GasStopAmbience removedParts={logical.removedParts} />}
     {level === "carnival" && <CarnivalAmbience removedParts={logical.removedParts} />}
@@ -293,6 +295,7 @@ function SceneContents({ level = "cottage", resetCameraSequence, logical, fallin
     {level === 'construction' && <ConstructionAmbience removedParts={logical.removedParts}/>}
     {level === 'zoo' && <ZooAmbience removedParts={logical.removedParts}/>}
     {level === 'castle' && <CastleAmbience removedParts={logical.removedParts}/>}
+    {(level==='cottage'||level==='arctic'||level==='paris')&&<WorldAtmosphere level={level} removedParts={logical.removedParts}/>}
     {pingScrew && <PingMarker key={pingSequence} screw={pingScrew} />}
     <CameraRig level={level} view={view} round={round} playable={orbitable ?? playable} onArrive={onCameraArrive}
       hintFlight={hintFlight?.screw === hint ? hintFlight : undefined} resetCameraSequence={resetCameraSequence} />
@@ -301,7 +304,7 @@ function SceneContents({ level = "cottage", resetCameraSequence, logical, fallin
 export default function GameScene(props: GameSceneProps) {
   const phone = useSyncExternalStore(subscribeMobile, isMobile);
   const quality = useGraphicsQuality();
-  const graphics = graphicsProfile(quality, phone,props.level==='nightshift');
+  const graphics = graphicsProfile(quality, phone,isNightWorld(props.level));
   const [preview, setPreview] = useState<PartPreview | null>(null);
   const hintMarkerRef = useRef<HTMLDivElement | null>(null);
   const [hintWaiting, setHintWaiting] = useState<string | null>(null);
@@ -309,10 +312,10 @@ export default function GameScene(props: GameSceneProps) {
   const activePreview = props.playable && preview?.round === props.round && !props.logical.removedParts.includes(preview.part) ? preview : null;
   const remaining = activePreview ? props.logical.screws.filter((screw) => screw.attachedTo === activePreview.part && !screw.removed).length : 0;
   return <section className={`scene${props.level === "space" ? " space-scene" : ""}`} aria-label={`3D puzzle: ${levelIdentity(props.level ?? "cottage")?.title ?? "Screw it!"}`}>
-    <Canvas style={props.level==='nightshift'?{zIndex:1}:undefined} shadows={graphics.shadows && (hasEnhancedScenery(props.level)||props.level==='nightshift') ? "percentage" : false} dpr={graphics.dpr} camera={{ position: TITLE_CAMERA, fov: 42, near: 0.1, far: 65 }}>
+    <Canvas style={isNightWorld(props.level)?{zIndex:1}:undefined} shadows={graphics.shadows && (hasEnhancedScenery(props.level)||isNightWorld(props.level)) ? "percentage" : false} dpr={graphics.dpr} camera={{ position: TITLE_CAMERA, fov: 42, near: 0.1, far: 65 }}>
       <Suspense fallback={null}><SceneContents {...props} outlinedPart={activePreview?.part} onPreview={setPreview} hintMarkerRef={hintMarkerRef} /></Suspense>
     </Canvas>
-    {props.level==='nightshift'&&<div className="night-scene-heading"><span>Route 67</span><strong>Night Shift</strong><small>24-screw lighting prototype</small></div>}
+    {isNightWorld(props.level)&&<div className="night-scene-heading"><span>{props.level==='nightshift'?'Route 67':'Rage-bait · Level 1'}</span><strong>{props.level==='nightshift'?'Night Shift':'Paris After Dark'}</strong>{props.level==='nightshift'&&<small>24-screw lighting prototype</small>}</div>}
     <div ref={hintMarkerRef} hidden className="match-hint-marker" aria-hidden="true"><span className="hint-ring" /><span className="hint-pointer">▼</span><span className="hint-edge">➜</span></div>
     {hinted && <div className="hint-action"><span role="status">{hintWaiting === hinted.id ? "Parts settling… try again" : `${props.hintCollector ? `${props.hintCollector} · ` : ""}${SCREW_COLORS[hinted.color].label} match found`}</span>
       <button className="room-button" onClick={() => setHintWaiting(props.hintControlsRef?.current.show() ? null : hinted.id)}>Show me</button></div>}
